@@ -5,6 +5,14 @@ node_modules/
 dist/*
 !dist/.gitkeep
 
+# Verification workspaces & temporary artifacts
+.verify-tmp/
+_verify/
+compare_all.html
+compare_all.pdf
+verify_*.png
+verify_*.pdf
+
 # Temporary & intermediate image files
 *.jpg
 *.jpeg
@@ -15,6 +23,8 @@ grid_*.png
 ruler_*.png
 zoom_*.png
 overview_*.png
+raw_*.png
+stave2_*.png
 line*_*.png
 kids_wb_*.png
 kids_ans_*.png

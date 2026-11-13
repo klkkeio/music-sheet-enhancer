@@ -23,7 +23,7 @@
     "page1Footer": "🎵 Daily Note Practice · Master Treble Clef Lines & Spaces",
     "page2Footer": "🎵 Treble Clef complete! Now embark on the Bass Clef adventure",
     "page3Footer": "🎵 Practice makes perfect! Read bass clef notes quickly and accurately",
-    "page4Footer": "🏆 Outstanding! You have completed all 131 note reading exercises!",
+    "page4Footer": "🏆 Outstanding! You have completed all {total} note reading exercises!",
     "tips": {
       "treble": "💡 Treble Clef Tips: Lines: E - G - B - D - F (Every Good Boy Does Fine) | Spaces: F - A - C - E (FACE)",
       "bass": "💡 Bass Clef Tips: Lines: G - B - D - F - A (Good Boys Do Fine Always) | Spaces: A - C - E - G (All Cows Eat Grass)"
@@ -49,6 +49,10 @@
     "subtitle": "Practice looking at each note on the staff and work out what note it is. Beware of which clef it is in. (No Piano Required)",
     "clefHint": "Clefs: 1~3 Treble (RH) | 4~7 Bass (LH)",
     "footer": "💡 Memory tips: Treble lines E-G-B-D-F · Treble spaces F-A-C-E | Bass lines G-B-D-F-A · Bass spaces A-C-E-G · Practice daily"
+  },
+  "cleanSheet": {
+    "title": "Music Sheet",
+    "referenceBadge": "Reference Key"
   },
   "exercises": {
     "rh": "RH Right Hand",

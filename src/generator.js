@@ -35,9 +35,42 @@ function getVexFlowScript(standalone) {
 }
 
 /**
+ * Serialize JSON safely for embedding inside HTML <script> blocks
+ * @param {any} value
+ * @returns {string}
+ */
+function safeJsonForScript(value) {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+/**
+ * Shared validation and translator setup for all generators
+ * @param {object} options
+ * @returns {{ exercises: Array, meta: object, t: Function }}
+ */
+function prepareGeneratorContext(options = {}) {
+  const {
+    exercises: rawExercises,
+    locale = 'en',
+    customDict = null
+  } = options;
+
+  const validation = validateExercises(rawExercises);
+  if (!validation.valid) {
+    throw new Error(`Invalid exercises data:\n${validation.errors.join('\n')}`);
+  }
+
+  return {
+    exercises: validation.sanitized,
+    meta: validation.meta || {},
+    t: createTranslator(locale, customDict)
+  };
+}
+
+/**
  * Generate 4-Page Kid-Friendly Large-Print Workbook (or Answer Key)
  * @param {object} options
- * @param {Array} options.exercises - Validated exercise objects
+ * @param {Array|object} options.exercises - Validated exercise array or dataset object
  * @param {string} [options.locale='en'] - Culture / locale code
  * @param {boolean} [options.isAnswerKey=false] - Whether to render answer key
  * @param {boolean} [options.standalone=true] - Embed self-contained VexFlow script
@@ -46,19 +79,11 @@ function getVexFlowScript(standalone) {
  */
 function generateWorkbookHtml(options = {}) {
   const {
-    exercises: rawExercises,
-    locale = 'en',
     isAnswerKey = false,
-    standalone = false,
-    customDict = null
+    standalone = false
   } = options;
 
-  const validation = validateExercises(rawExercises);
-  if (!validation.valid) {
-    throw new Error(`Invalid exercises data:\n${validation.errors.join('\n')}`);
-  }
-  const exercises = validation.sanitized;
-  const t = createTranslator(locale, customDict);
+  const { exercises, t } = prepareGeneratorContext(options);
 
   const title = t('workbook.title');
   const badgeText = isAnswerKey ? t('workbook.answerKeyBadge') : t('workbook.worksheetBadge');
@@ -74,11 +99,17 @@ function generateWorkbookHtml(options = {}) {
 
   if (isStandard7) {
     // Standard 4-Page Course Layout
+    const p1Count = exercises[0].notes.length + exercises[1].notes.length;
+    const p2Count = exercises[2].notes.length + exercises[3].notes.length;
+    const p3Count = exercises[4].notes.length + exercises[5].notes.length;
+    const p4Count = exercises[6].notes.length;
+    const totalAll = p1Count + p2Count + p3Count + p4Count;
+
     pagesHtml = [
       renderPage({
         pageNum: 1,
         totalPages: 4,
-        totalScoreText: '36 / 36',
+        totalScoreText: `${p1Count} / ${p1Count}`,
         subtitle: t('workbook.page1Subtitle'),
         tip: t('workbook.tips.treble'),
         footer: t('workbook.page1Footer'),
@@ -89,7 +120,7 @@ function generateWorkbookHtml(options = {}) {
       renderPage({
         pageNum: 2,
         totalPages: 4,
-        totalScoreText: '37 / 37',
+        totalScoreText: `${p2Count} / ${p2Count}`,
         subtitle: t('workbook.page2Subtitle'),
         tip: t('workbook.tips.bass'),
         footer: t('workbook.page2Footer'),
@@ -100,7 +131,7 @@ function generateWorkbookHtml(options = {}) {
       renderPage({
         pageNum: 3,
         totalPages: 4,
-        totalScoreText: '39 / 39',
+        totalScoreText: `${p3Count} / ${p3Count}`,
         subtitle: t('workbook.page3Subtitle'),
         tip: null,
         footer: t('workbook.page3Footer'),
@@ -111,9 +142,9 @@ function generateWorkbookHtml(options = {}) {
       renderPage4({
         pageNum: 4,
         totalPages: 4,
-        totalScoreText: '131 / 131 ⭐',
+        totalScoreText: `${totalAll} / ${totalAll} ⭐`,
         subtitle: t('workbook.page4Subtitle'),
-        footer: t('workbook.page4Footer'),
+        footer: t('workbook.page4Footer', { total: totalAll }),
         exercise: exercises[6],
         isAnswerKey,
         t
@@ -144,7 +175,7 @@ function generateWorkbookHtml(options = {}) {
           totalPages,
           totalScoreText: `${totalNotesAll} / ${totalNotesAll} ⭐`,
           subtitle: t('workbook.page4Subtitle'),
-          footer: t('workbook.page4Footer'),
+          footer: t('workbook.page4Footer', { total: totalNotesAll }),
           exercise: pageExercises[0],
           isAnswerKey,
           t
@@ -156,7 +187,7 @@ function generateWorkbookHtml(options = {}) {
           totalScoreText: `${pageNotesCount} / ${pageNotesCount}`,
           subtitle: t('workbook.page1Subtitle'),
           tip,
-          footer: isLastPage ? t('workbook.page4Footer') : t('workbook.page1Footer'),
+          footer: isLastPage ? t('workbook.page4Footer', { total: totalNotesAll }) : t('workbook.page1Footer'),
           exercises: pageExercises,
           isAnswerKey,
           t
@@ -524,7 +555,9 @@ function generateWorkbookHtml(options = {}) {
 
     window.onload = () => {
       exercisesData.forEach(ex => {
-        const splitIdx = defaultSplits[ex.id] || Math.ceil(ex.notes.length / 2);
+        const splitIdx = (defaultSplits[ex.id] && Math.abs(defaultSplits[ex.id] - ex.notes.length / 2) < 1.0)
+          ? defaultSplits[ex.id]
+          : Math.ceil(ex.notes.length / 2);
         const part1 = ex.notes.slice(0, splitIdx);
         const part2 = ex.notes.slice(splitIdx);
 
@@ -733,19 +766,11 @@ function renderExerciseSection(ex, t) {
  */
 function generateSinglePageHtml(options = {}) {
   const {
-    exercises: rawExercises,
-    locale = 'en',
     isAnswerKey = false,
-    standalone = false,
-    customDict = null
+    standalone = false
   } = options;
 
-  const validation = validateExercises(rawExercises);
-  if (!validation.valid) {
-    throw new Error(`Invalid exercises data:\n${validation.errors.join('\n')}`);
-  }
-  const exercises = validation.sanitized;
-  const t = createTranslator(locale, customDict);
+  const { exercises, t } = prepareGeneratorContext(options);
 
   const title = t('singlePage.title');
   const subtitle = t('singlePage.subtitle');
@@ -935,9 +960,11 @@ function generateSinglePageHtml(options = {}) {
 
       const svg = div.querySelector('svg');
       const boxY = 99;
-      const boxW = 24;
+      const noteCount = ex.notes.length;
+      const boxW = noteCount > 20 ? Math.min(22, Math.max(16, Math.floor(620 / noteCount) - 2)) : 24;
       const boxH = 22;
       const lineY = 110;
+      const lineHalf = noteCount > 20 ? Math.min(10, Math.max(6, Math.floor(boxW / 2) - 1)) : 11;
 
       staveNotes.forEach((sn, idx) => {
         // Calculate true mathematical center of notehead
@@ -962,12 +989,13 @@ function generateSinglePageHtml(options = {}) {
           txt.setAttribute('x', noteCenterX);
           txt.setAttribute('y', boxY + 16);
           txt.setAttribute('class', 'ans-letter');
+          if (boxW < 20) txt.setAttribute('font-size', '11.5px');
           txt.textContent = item.letter;
           svg.appendChild(txt);
         } else {
           const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          line.setAttribute('x1', noteCenterX - 11);
-          line.setAttribute('x2', noteCenterX + 11);
+          line.setAttribute('x1', noteCenterX - lineHalf);
+          line.setAttribute('x2', noteCenterX + lineHalf);
           line.setAttribute('y1', lineY);
           line.setAttribute('y2', lineY);
           line.setAttribute('stroke', '#64748b');
@@ -985,7 +1013,245 @@ function generateSinglePageHtml(options = {}) {
 </html>`;
 }
 
+/**
+ * Generate Faithful 1:1 Clean Restored Sheet (or Reference Key with Note Letters)
+ * Zero extra student headers, score blanks, tips, or workbook clutter.
+ * @param {object} options
+ * @param {Array|object} options.exercises - Validated exercise array or dataset object
+ * @param {string} [options.title] - Explicit sheet title override
+ * @param {string} [options.locale='en'] - Culture / locale code
+ * @param {boolean} [options.isAnswerKey=false] - Render optional note letters below each note
+ * @param {boolean} [options.standalone=false] - Embed self-contained VexFlow script
+ * @param {object} [options.customDict] - Optional locale overrides
+ * @returns {string} HTML string
+ */
+function generateCleanSheetHtml(options = {}) {
+  const {
+    title: explicitTitle,
+    isAnswerKey = false,
+    standalone = false
+  } = options;
+
+  const { exercises, meta, t } = prepareGeneratorContext(options);
+  const sheetTitle = (typeof explicitTitle === 'string' && explicitTitle.trim())
+    ? explicitTitle.trim()
+    : (meta.title || t('cleanSheet.title'));
+  const badgeText = t('cleanSheet.referenceBadge');
+
+  const staveGap = exercises.length <= 7
+    ? 30
+    : Math.max(12, Math.floor((920 - exercises.length * 100) / Math.max(1, exercises.length - 1)));
+
+  const scriptExercises = exercises.map(ex => ({
+    id: ex.id,
+    clef: ex.clef,
+    finger: ex.finger || null,
+    endBarType: ex.endBarType || 'single',
+    keys: ex.notes.map(n => n.key),
+    letters: ex.notes.map(n => n.letter || n.key.split('/')[0].toUpperCase())
+  }));
+
+  return `<!DOCTYPE html>
+<html lang="${escapeHtml(t.locale)}">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(sheetTitle)}${isAnswerKey ? ' - ' + escapeHtml(badgeText) : ''}</title>
+  ${getVexFlowScript(standalone)}
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 210mm;
+      height: 297mm;
+      background: white;
+      color: #0f172a;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 10mm 10mm 10mm;
+      margin: 0 auto;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    .header {
+      text-align: center;
+      margin-top: 2px;
+      margin-bottom: 20px;
+      height: 36px;
+      position: relative;
+    }
+    .title {
+      font-family: Georgia, "Times New Roman", "PingFang TC", "Microsoft JhengHei", serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #111827;
+      display: inline-block;
+    }
+    .reference-badge {
+      display: inline-block;
+      margin-left: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      vertical-align: middle;
+    }
+    .staves-container {
+      display: flex;
+      flex-direction: column;
+      gap: ${staveGap}px;
+    }
+    .stave-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 114px;
+    }
+    .left-gutter {
+      width: 24px;
+      margin-right: 4px;
+      flex-shrink: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e293b;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .stave-canvas {
+      flex-grow: 1;
+      height: 114px;
+    }
+    .stave-canvas svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .finger-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: bold;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .note-name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #2563eb;
+      text-anchor: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <span class="title">${escapeHtml(sheetTitle)}</span>
+      ${isAnswerKey ? `<span class="reference-badge">${escapeHtml(badgeText)}</span>` : ''}
+    </div>
+
+    <div class="staves-container">
+      ${exercises.map(ex => `
+        <div class="stave-row">
+          <div class="left-gutter">${ex.leftLabel ? escapeHtml(ex.leftLabel) : ''}</div>
+          <div class="stave-canvas" id="stave-${ex.id}"></div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+
+  <script>
+    const stavesData = ${safeJsonForScript(scriptExercises)};
+    const includeNoteNames = ${JSON.stringify(Boolean(isAnswerKey))};
+    const { Renderer, Stave, StaveNote, Formatter, Barline } = VexFlow;
+
+    stavesData.forEach(s => {
+      const div = document.getElementById('stave-' + s.id);
+      if (!div) return;
+
+      const w = 690;
+      const h = 114;
+      const renderer = new Renderer(div, Renderer.Backends.SVG);
+      renderer.resize(w, h);
+      const ctx = renderer.getContext();
+
+      const stave = new Stave(0, 0, w);
+      stave.addClef(s.clef);
+      if (s.endBarType === 'end') stave.setEndBarType(Barline.type.END);
+      stave.setContext(ctx).draw();
+
+      const notes = s.keys.map(k => new StaveNote({
+        clef: s.clef,
+        keys: [k],
+        duration: 'w'
+      }));
+
+      Formatter.FormatAndDraw(ctx, stave, notes);
+
+      const svg = div.querySelector('svg');
+
+      if (s.finger && notes.length > 0) {
+        const n1 = notes[0];
+        const n1BeginX = n1.getNoteHeadBeginX ? n1.getNoteHeadBeginX() : n1.getAbsoluteX();
+        const n1EndX = n1.getNoteHeadEndX ? n1.getNoteHeadEndX() : (n1BeginX + 16.88);
+        const n1CenterX = (n1BeginX + n1EndX) / 2;
+
+        const bottomStaffY = stave.getYForLine(4);
+        const noteY = n1.getYs()[0];
+        const fingerY = includeNoteNames
+          ? Math.min(26, noteY - 17)
+          : Math.max(bottomStaffY + 18, noteY + 20);
+
+        const fingerTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        fingerTxt.setAttribute('x', n1CenterX);
+        fingerTxt.setAttribute('y', fingerY);
+        fingerTxt.setAttribute('class', 'finger-number');
+        fingerTxt.textContent = s.finger;
+        svg.appendChild(fingerTxt);
+      }
+
+      if (includeNoteNames) {
+        const maxNoteY = notes.reduce((maxY, sn) => Math.max(maxY, sn.getYs()[0]), 80);
+        const baselineY = Math.max(106, maxNoteY + 16);
+
+        notes.forEach((sn, idx) => {
+          const beginX = sn.getNoteHeadBeginX ? sn.getNoteHeadBeginX() : sn.getAbsoluteX();
+          const endX = sn.getNoteHeadEndX ? sn.getNoteHeadEndX() : (beginX + 16.88);
+          const centerX = (beginX + endX) / 2;
+
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', centerX);
+          txt.setAttribute('y', baselineY);
+          txt.setAttribute('class', 'note-name');
+          txt.textContent = s.letters[idx];
+          svg.appendChild(txt);
+        });
+      }
+    });
+  </script>
+</body>
+</html>`;
+}
+
 module.exports = {
+  generateCleanSheetHtml,
   generateWorkbookHtml,
   generateSinglePageHtml
 };

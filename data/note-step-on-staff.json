@@ -1,0 +1,948 @@
+{
+  "title": "Note Step On the Staff",
+  "stepwise": true,
+  "exercises": [
+    {
+      "id": 1,
+      "clef": "treble",
+      "category": "mixed",
+      "title": "Exercise 1 · Treble Clef (C4–G4, Finger 1)",
+      "subtitle": "Stepwise RH: C4 to G4 starting on Middle C (25 notes)",
+      "finger": "1",
+      "expectedCount": 25,
+      "notes": [
+        {
+          "key": "c/4",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/4",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/4",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/4",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/4",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/4",
+          "letter": "C",
+          "solfege": "do"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "clef": "treble",
+      "category": "mixed",
+      "title": "Exercise 2 · Treble Clef (G4–D5)",
+      "subtitle": "Stepwise RH: G4 to D5 (27 notes)",
+      "expectedCount": 27,
+      "notes": [
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/4",
+          "letter": "G",
+          "solfege": "sol"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "clef": "treble",
+      "category": "mixed",
+      "title": "Exercise 3 · Treble Clef (A4–E5, Finger 3)",
+      "subtitle": "Stepwise RH: A4 to E5 starting on C5 (27 notes)",
+      "finger": "3",
+      "expectedCount": 27,
+      "notes": [
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/5",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/5",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/4",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/4",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/5",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/5",
+          "letter": "C",
+          "solfege": "do"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "clef": "bass",
+      "category": "mixed",
+      "title": "Exercise 4 · Bass Clef (C3–G3, Finger 5)",
+      "subtitle": "Stepwise LH: C3 to G3 starting on C3 (25 notes)",
+      "finger": "5",
+      "expectedCount": 25,
+      "notes": [
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "clef": "bass",
+      "category": "mixed",
+      "title": "Exercise 5 · Bass Clef (F3–C4, Finger 1)",
+      "subtitle": "Stepwise LH: F3 to C4 starting on Middle C (22 notes)",
+      "finger": "1",
+      "expectedCount": 22,
+      "notes": [
+        {
+          "key": "c/4",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/3",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/3",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/3",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/4",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/3",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/3",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/3",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "clef": "bass",
+      "category": "mixed",
+      "title": "Exercise 6 · Bass Clef · Section 2 (C3–G3)",
+      "subtitle": "Stepwise LH: C3 to G3 starting on E3 (23 notes)",
+      "leftLabel": "2",
+      "expectedCount": 23,
+      "notes": [
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "g/3",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "f/3",
+          "letter": "F",
+          "solfege": "fa"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "e/3",
+          "letter": "E",
+          "solfege": "mi"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "clef": "bass",
+      "category": "mixed",
+      "title": "Exercise 7 · Bass Clef · Section 3 (G2–D3)",
+      "subtitle": "Stepwise LH: G2 to D3 with final barline (24 notes)",
+      "leftLabel": "3",
+      "endBarType": "end",
+      "expectedCount": 24,
+      "notes": [
+        {
+          "key": "g/2",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "d/3",
+          "letter": "D",
+          "solfege": "re"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "g/2",
+          "letter": "G",
+          "solfege": "sol"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "c/3",
+          "letter": "C",
+          "solfege": "do"
+        },
+        {
+          "key": "b/2",
+          "letter": "B",
+          "solfege": "ti"
+        },
+        {
+          "key": "a/2",
+          "letter": "A",
+          "solfege": "la"
+        }
+      ]
+    }
+  ]
+}

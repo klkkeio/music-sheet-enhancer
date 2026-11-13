@@ -1,53 +1,99 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "MusicSheetExercises",
-  "description": "Schema for music sheet note exercises dataset",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "required": ["id", "clef", "notes"],
-    "properties": {
-      "id": {
-        "type": "integer",
-        "minimum": 1
-      },
-      "clef": {
-        "type": "string",
-        "enum": ["treble", "bass"]
-      },
-      "category": {
-        "type": "string",
-        "enum": ["lines", "spaces", "mixed"]
-      },
-      "title": {
-        "type": "string"
-      },
-      "subtitle": {
-        "type": "string"
-      },
-      "notes": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "type": "object",
-          "required": ["key", "letter"],
-          "properties": {
-            "key": {
-              "type": "string",
-              "pattern": "^[a-gA-G][b#]?/[0-8]$",
-              "description": "Scientific pitch notation in VexFlow format (e.g. c/4, f#/5, bb/3)"
-            },
-            "letter": {
-              "type": "string",
-              "description": "Note name letter (e.g. C, D, E, F#, Bb)"
-            },
-            "solfege": {
-              "type": "string",
-              "description": "Solfège syllable (e.g. do, re, mi, fa, sol, la, si/ti)"
+  "title": "MusicSheetDataset",
+  "description": "Schema for music sheet exercises dataset (plain array or document object with metadata)",
+  "definitions": {
+    "exerciseItem": {
+      "type": "object",
+      "required": ["id", "clef", "notes"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "clef": {
+          "type": "string",
+          "enum": ["treble", "bass"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["lines", "spaces", "mixed"]
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "finger": {
+          "type": "string",
+          "description": "Optional starting finger marking placed under/over the first note (e.g. '1', '3', '5')"
+        },
+        "leftLabel": {
+          "type": "string",
+          "description": "Optional left-margin section number/label beside the clef (e.g. '2', '3')"
+        },
+        "endBarType": {
+          "type": "string",
+          "enum": ["single", "end"],
+          "description": "Right barline style ('single' default or 'end' for thick double final barline)"
+        },
+        "expectedCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional expected note count used by automated verification"
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["key", "letter"],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-gA-G][b#]?/[0-8]$",
+                "description": "Scientific pitch notation in VexFlow format (e.g. c/4, f#/5, bb/3)"
+              },
+              "letter": {
+                "type": "string",
+                "description": "Note name letter (e.g. C, D, E, F#, Bb)"
+              },
+              "solfege": {
+                "type": "string",
+                "description": "Solfège syllable (e.g. do, re, mi, fa, sol, la, si/ti)"
+              }
             }
           }
         }
       }
+    },
+    "exercisesArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/exerciseItem" }
     }
-  }
+  },
+  "oneOf": [
+    { "$ref": "#/definitions/exercisesArray" },
+    {
+      "type": "object",
+      "required": ["exercises"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Document sheet title rendered at the top of clean sheets"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Optional document subtitle"
+        },
+        "stepwise": {
+          "type": "boolean",
+          "description": "When true, automated verification enforces strict +/-1 diatonic steps between adjacent notes"
+        },
+        "exercises": { "$ref": "#/definitions/exercisesArray" }
+      }
+    }
+  ]
 }

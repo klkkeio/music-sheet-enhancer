@@ -1,91 +1,92 @@
 ---
 name: music-sheet-enhancer
-description: Vectorize, enhance, and export crystal-clear music reading workbooks, sheets, and answer keys in multiple languages (English, zh-TW, zh-HK, zh-CN) from scanned or blurry music sheets.
+description: Vectorize, enhance, and verify blurry or scanned music sheets into faithful 1:1 VexFlow vector editions first, plus on-demand kids workbooks, reference keys, and multi-lingual sheets (English, zh-TW, zh-HK, zh-CN).
 ---
 
 # Music Sheet Enhancer Skill
 
-This skill transforms degraded, blurry, or low-resolution photocopied music sheets into publication-grade, ultra-sharp vector workbooks, single-page reference sheets, and automated answer keys.
+Transform degraded, blurry, or low-resolution photocopied music sheets into ultra-sharp vector scores, verified note-for-note against the original scan before delivery.
 
 ---
 
-## 1. When to Use This Skill
+## 1. Core Delivery Principles (Mandatory Order)
 
-Activate this skill when:
-- The user provides a photo, photocopy, or blurry PDF scan of sheet music or note identification exercises and wants a clear, large-print, or kid-friendly version.
-- The user needs multi-lingual worksheets supporting English, Traditional Chinese (`zh-TW`, `zh-HK`), Simplified Chinese (`zh-CN`), or any custom culture code.
-- The user needs paired answer keys (with bold note letter names and solfège syllables) for parents, teachers, or self-checking students.
-- The user wants to generate print-ready A4 PDFs or portable standalone HTML files.
+1. **Clean 1:1 Restoration First (Default Mode — `--format clean`)**:
+   - Always begin by recreating the **exact original document** faithfully into `dist/<slug>/` with **zero extra descriptions** (no Student Name/Date/Score fields, no mnemonic cheat sheets, no LH/RH commentary badges, and no extra underline blanks unless present in the original).
+   - Preserve original title, clefs, noteheads, fingerings (`finger`), left-margin section numbers (`leftLabel`), and final double barlines (`endBarType: "end"`).
+2. **Kids, Reference, or Enhanced Editions Strictly On-Demand**:
+   - Only generate `--format kids` (`workbook` + `workbook-answers`), `--format clean-reference` (note letter names below each note), or `--format single` **after** the clean score is verified 100% accurate—or only when explicitly requested by the user.
 
 ---
 
 ## 2. Supported Formats & Layouts
 
-| Format ID | Target Page Count | Layout Characteristics | Ideal Use Case |
-|:---|:---|:---|:---|
-| **`workbook`** | 4 Pages (A4) | Large-print, generous stave height (135px), `#1`..`#n` numbered answer boxes, mnemonic cards, and footer motivational milestones. | Young beginners, children learning treble & bass clefs. |
-| **`workbook-answers`** | 4 Pages (A4) | Tinted blue answer boxes displaying bold note letters (e.g. `C`, `E`, `G`) and solfège syllables (e.g. `do`, `mi`, `sol`). | Teachers, parents, quick grading. |
-| **`single`** | 1 Page (A4) | 1:1 compact restoration of 7 staves with clef indicators on the left and horizontal answer blanks below notes. | Advanced practice, paper-saving single-sheet print. |
-| **`single-answers`** | 1 Page (A4) | 1-page compact sheet with letter answers in blue boxes. | Quick reference sheet. |
+| Format ID | Default? | Layout Characteristics | Use Case |
+|:---|:---:|:---|:---|
+| **`clean`** | **Yes** | 1:1 faithful A4 vector score (`690px` wide staves), serif title, original clefs/fingerings/margin labels/barlines, zero extra text. | Direct clean restoration of scanned sheet music. |
+| **`clean-reference`** | No | Identical 1:1 score plus crisp aligned note letters (`C`–`B`) underneath each notehead and subtle Reference Key badge. | Answer / reading reference without workbook clutter. |
+| **`kids`** (`workbook` + `workbook-answers`) | No | 4-page large-print kids workbook (`#1`..`#n` boxes, mnemonics, milestones) & paired answer key (pitch + solfège). | Young beginners, when requested by user. |
+| **`single`** / **`single-answers`** | No | Compact 1-page practice worksheet with info bar, RH/LH labels, and underline blanks or blue answer pills. | Daily worksheet exercises, when requested. |
+| **`all`** | No | Emits all 6 formats (`clean`, `clean-reference`, `workbook`, `workbook-answers`, `single`, `single-answers`). | Full suite / CI verification. |
 
 ---
 
 ## 3. Supported Languages & Culture Codes
 
-Built-in dictionaries:
-- `en`: English (default fallback)
-- `zh-TW`: Traditional Chinese (Taiwan conventions: 學生姓名, 練習卷, 參考答案)
-- `zh-HK`: Traditional Chinese (Hong Kong conventions: 學生姓名, 工作紙, 參考答案)
-- `zh-CN`: Simplified Chinese (简体中文: 学生姓名, 练习卷, 参考答案)
-
-### Extensibility:
-Any valid BCP 47 language code is automatically negotiated:
-- Subtag prefixes (e.g. `en-US`, `en-AU`, `en-GB`) map to `en`.
-- Script subtags (e.g. `zh-Hans`, `zh-Hans-CN`, `zh-SG`) map to `zh-CN`.
-- Script subtags (e.g. `zh-Hant`, `zh-Hant-TW`) map to `zh-TW`.
-- Script subtags (e.g. `zh-Hant-HK`, `zh-MO`) map to `zh-HK`.
-- Custom languages (e.g. `ja`, `es`, `fr`, `de`): Provide a custom locale JSON file with `--locale-file <path>` or `i18n.registerLocale(code, dict)`.
+Built-in dictionaries: `en`, `zh-TW`, `zh-HK`, `zh-CN`, plus BCP 47 auto-negotiation (`en-US`, `en-AU`, `zh-Hant`, `zh-Hans`, `zh-SG`, `zh-MO`) and custom `--locale-file <path>`.
 
 ---
 
-## 4. End-to-End Workflow: From Blurry Scan to Vector Sheet
+## 4. Mandatory End-to-End Verification Loop
 
-When given an uploaded scan or PDF:
+**NEVER trust a single blind pass on blurry scans.** Execute this closed loop before presenting final files to the user:
 
-### Step 1: Note Transcription
-Analyze the noteheads on each stave from left to right. Transcribe each note to scientific pitch notation:
-- Key format: `<step>/<octave>` (e.g. `c/4`, `e/4`, `g/4`, `b/4`, `d/5`, `f/5`).
-- Pitch naming:
-  - Middle C is `c/4`.
-  - Treble stave lines (bottom to top): `e/4`, `g/4`, `b/4`, `d/5`, `f/5`.
-  - Treble stave spaces (bottom to top): `f/4`, `a/4`, `c/5`, `e/5`.
-  - Bass stave lines (bottom to top): `g/2`, `b/2`, `d/3`, `f/3`, `a/3`.
-  - Bass stave spaces (bottom to top): `a/2`, `c/3`, `e/3`, `g/3`.
-- Important: In VexFlow 5, always specify `{ clef: 'bass', keys: [...] }` for bass clef notes to prevent treble clef default clipping.
-
-### Step 2: Validate Note Dataset
-Store notes in a JSON dataset adhering to `data/schema.json`:
-```json
-[
-  {
-    "id": 1,
-    "clef": "treble",
-    "notes": [
-      { "key": "e/4", "letter": "E", "solfege": "mi" },
-      { "key": "g/4", "letter": "G", "solfege": "sol" }
-    ]
-  }
-]
+```
+Extract & Crop from x=0 ──► Transcribe + Domain Math Check ──► Build Clean Output
+        ▲                                                              │
+        └────── Loop & Fix JSON until 100% match ◄── Visual 1:1 Compare PDF
+                                                                       │
+                                                                       ▼
+                                             Final PDF Check ─► Tests ─► Cleanup Tmp ─► Report
 ```
 
-### Step 3: Run Enhancer CLI
+### Step 1: High-Resolution Extraction & Full-Width Crop
+Extract raw raster pages from the blurry PDF/photo, deskew tilted scans, and crop stave strips **starting at `x = 0`** (NEVER trim left clefs, margin labels, Note 1, or right end barlines):
 ```bash
-# Generate 4-page workbook & answer key in Traditional Chinese (Taiwan) with PDFs
-node bin/cli.js --format all --lang zh-TW --pdf
-
-# Generate English single-page sheets
-node bin/cli.js --format single --lang en --pdf
+node bin/verify.js --scan sheets/scan.pdf --angle -1.33 --out .verify-tmp
 ```
+Inspect the extracted `stave_X_full.png` strips directly via your image viewer (split into zoomed overlapping horizontal slices if notes are dense).
+
+### Step 2: Transcribe Dataset & Run Mathematical Checks
+Author a JSON dataset following `data/schema.json` (prefer the document object schema `{ "title": "...", "stepwise": true, "exercises": [...] }` when restoring a named piece):
+- Include `finger`, `leftLabel`, `endBarType`, and `expectedCount` per stave where applicable.
+- For VexFlow 5 accuracy, always specify `{ "clef": "bass", ... }` on bass staves.
+- Validate schema, counts, pitch ranges, and stepwise continuity (`±1` diatonic interval when `stepwise: true`):
+```bash
+node bin/verify.js --data data/my-piece.json --stepwise
+```
+**If any schema error, note-count mismatch, or unexpected interval jump appears, stop and re-check the cropped scan image before continuing.**
+
+### Step 3: Render Clean Restoration & Stacked 1:1 Visual Comparison
+Compile the clean sheet **and** a stacked 1:1 comparison PDF (raw scan strip on top, red-numbered VexFlow SVG + note letters below):
+```bash
+node bin/cli.js --data data/my-piece.json --out dist/my-piece --pdf
+node bin/verify.js --data data/my-piece.json --scan sheets/scan.pdf --angle -1.33 --out .verify-tmp --compare
+```
+Inspect `.verify-tmp/compare_all.pdf` note-by-note from Stave 1 to the last stave.
+**Repair Loop**: If even a single notehead position, clef, fingering, margin label, or end barline disagrees with the raw scan strip above it, fix `data/my-piece.json`, regenerate, and re-inspect `compare_all.pdf` until **100% exact**.
+
+### Step 4: Inspect Final Deliverable PDF(s)
+Visually inspect every generated file in `dist/my-piece/*.pdf`:
+- Confirm zero overlaps between ledger lines, fingerings, note letters, and adjacent staves.
+- Confirm generous horizontal spacing across the full page width and crisp single-page A4 fit.
+
+### Step 5: Test, Clean Up Temp Files, and Report
+```bash
+npm test
+node bin/verify.js --clean --out .verify-tmp
+```
+Ensure zero scratch scripts, temporary crops, or `compare_all.*` files remain in the repository. Only report verified note sequences, counts, test pass tallies, and clickable links to the clean `dist/<slug>/` outputs.
 
 ---
 
@@ -93,20 +94,22 @@ node bin/cli.js --format single --lang en --pdf
 
 ```javascript
 const {
+  generateCleanSheetHtml,
   generateWorkbookHtml,
   generateSinglePageHtml,
-  renderHtmlToPdf,
-  createTranslator
+  verifyNoteDataset,
+  renderHtmlToPdf
 } = require('music-sheet-enhancer');
 
-// Generate HTML string
-const html = generateWorkbookHtml({
-  exercises: myExercisesArray,
-  locale: 'zh-HK',
-  isAnswerKey: false,
-  standalone: true // Embeds VexFlow inline for portable offline viewing
-});
+const dataset = require('./data/note-step-on-staff.json');
+const report = verifyNoteDataset(dataset);
+if (!report.valid) throw new Error('Pitch verification failed');
 
-// Compile directly to PDF
-renderHtmlToPdf('dist/sheet.html', 'dist/sheet.pdf');
+const html = generateCleanSheetHtml({
+  exercises: dataset,
+  locale: 'en',
+  isAnswerKey: false,
+  standalone: true
+});
+renderHtmlToPdf('dist/clean.html', 'dist/clean.pdf');
 ```

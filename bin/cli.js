@@ -7,13 +7,14 @@
 const fs = require('fs');
 const path = require('path');
 const {
+  generateCleanSheetHtml,
   generateWorkbookHtml,
   generateSinglePageHtml,
   renderHtmlToPdf,
   findBrowserExecutable,
   loadLocaleFromFile,
   resolveLocale,
-  getAvailableLocales
+  validateExercises
 } = require('../src/index');
 
 const pkg = require('../package.json');
@@ -21,7 +22,7 @@ const pkg = require('../package.json');
 function printHelp() {
   console.log(`
 Music Sheet Enhancer v${pkg.version}
-Vectorize, enhance, and export beautiful music reading worksheets and answer keys.
+Vectorize blurry music sheets into faithful 1:1 clean editions first, plus optional reference keys and kids workbooks.
 
 USAGE:
   music-sheet-enhancer [options]
@@ -29,14 +30,16 @@ USAGE:
 
 OPTIONS:
   -f, --format <type>       Format to generate:
-                            workbook | workbook-answers | single | single-answers | all
-                            (default: "all")
+                            clean | clean-reference | workbook | workbook-answers |
+                            single | single-answers | kids | all
+                            (default: "clean")
   -l, --lang <code>         Language / BCP 47 culture code:
                             en | zh-CN | zh-HK | zh-TW | en-US | zh-Hant ...
                             (default: "en")
   -d, --data <file>         Path to custom exercises JSON dataset
                             (default: "data/note-exercises.json")
   -o, --out <dir>           Output directory (default: "dist")
+  -t, --title <text>        Explicit sheet title (overrides dataset title in clean format)
   --pdf                     Compile to PDF via headless browser (Edge/Chrome)
   --no-html                 Do not keep generated HTML files after PDF compilation
   --standalone              Embed VexFlow inline for 100% offline self-contained HTML
@@ -45,26 +48,35 @@ OPTIONS:
   -v, --version             Display version information
 
 EXAMPLES:
-  # Generate all HTML sheets in English
-  music-sheet-enhancer --lang en
+  # Default: faithful 1:1 clean restoration (no extra descriptions)
+  music-sheet-enhancer --data data/note-step-on-staff.json --out dist/note-step-on-the-staff --pdf
 
-  # Generate 4-page Kids Workbook in Traditional Chinese (Hong Kong) with PDFs
-  music-sheet-enhancer --format workbook --lang zh-HK --pdf
+  # Clean restoration with note letters reference key
+  music-sheet-enhancer --format clean-reference --data data/note-step-on-staff.json --out dist/note-step-on-the-staff --pdf
 
-  # Generate Single-page exercise sheet in Traditional Chinese (Taiwan)
-  music-sheet-enhancer --format single --lang zh-TW
+  # Generate 4-page Kids Workbook & Answer Key when explicitly requested
+  music-sheet-enhancer --format kids --lang zh-HK --pdf
 
-  # Use custom exercises data and output to a custom directory
-  music-sheet-enhancer --data ./my-exercises.json --out ./output --lang en --pdf
+  # Generate all formats (clean + reference + kids workbook + single sheet)
+  music-sheet-enhancer --format all --lang zh-TW --pdf
 `);
+}
+
+function toSafeFileBase(text) {
+  return String(text || '')
+    .trim()
+    .replace(/[<>:"/\\|?*]+/g, '')
+    .replace(/\s+/g, '_')
+    .replace(/^_+|_+$/g, '');
 }
 
 function parseArgs(args) {
   const options = {
-    format: 'all',
+    format: 'clean',
     lang: 'en',
     data: path.resolve(__dirname, '..', 'data', 'note-exercises.json'),
     out: path.resolve(process.cwd(), 'dist'),
+    title: null,
     pdf: false,
     html: true,
     standalone: true,
@@ -82,21 +94,23 @@ function parseArgs(args) {
       console.log(`v${pkg.version}`);
       process.exit(0);
     }
-    if (arg === '-f' || arg === '--format') {
+    if ((arg === '-f' || arg === '--format') && args[i + 1]) {
       options.format = args[++i];
-    } else if (arg === '-l' || arg === '--lang') {
+    } else if ((arg === '-l' || arg === '--lang') && args[i + 1]) {
       options.lang = args[++i];
-    } else if (arg === '-d' || arg === '--data') {
+    } else if ((arg === '-d' || arg === '--data') && args[i + 1]) {
       options.data = path.resolve(args[++i]);
-    } else if (arg === '-o' || arg === '--out') {
+    } else if ((arg === '-o' || arg === '--out') && args[i + 1]) {
       options.out = path.resolve(args[++i]);
+    } else if ((arg === '-t' || arg === '--title') && args[i + 1]) {
+      options.title = args[++i];
     } else if (arg === '--pdf') {
       options.pdf = true;
     } else if (arg === '--no-html') {
       options.html = false;
     } else if (arg === '--standalone') {
       options.standalone = true;
-    } else if (arg === '--locale-file') {
+    } else if (arg === '--locale-file' && args[i + 1]) {
       options.localeFile = path.resolve(args[++i]);
     }
   }
@@ -107,7 +121,6 @@ function parseArgs(args) {
 async function run() {
   const options = parseArgs(process.argv.slice(2));
 
-  // Load custom locale file if provided
   if (options.localeFile) {
     if (!fs.existsSync(options.localeFile)) {
       console.error(`Error: Custom locale file not found: ${options.localeFile}`);
@@ -131,21 +144,24 @@ async function run() {
   console.log(`   Output:   ${options.out}`);
   console.log(`   PDF Mode: ${options.pdf ? 'Enabled' : 'Disabled'}`);
 
-  // Load exercises data
   if (!fs.existsSync(options.data)) {
     console.error(`Error: Exercise data file not found at: ${options.data}`);
     process.exit(1);
   }
 
-  let exercises;
+  let dataset;
   try {
-    exercises = JSON.parse(fs.readFileSync(options.data, 'utf8'));
+    dataset = JSON.parse(fs.readFileSync(options.data, 'utf8'));
   } catch (err) {
     console.error(`Error parsing JSON from ${options.data}: ${err.message}`);
     process.exit(1);
   }
 
-  // Ensure output directory exists
+  const validation = validateExercises(dataset);
+  const metaTitle = validation.meta && validation.meta.title ? validation.meta.title : null;
+  const resolvedTitle = options.title || metaTitle;
+  const cleanBase = toSafeFileBase(resolvedTitle) || `Clean_Music_Sheet_${resolvedLocale}`;
+
   if (!fs.existsSync(options.out)) {
     fs.mkdirSync(options.out, { recursive: true });
   }
@@ -153,14 +169,28 @@ async function run() {
   const tasks = [];
   const fmt = options.format.toLowerCase();
 
-  if (fmt === 'all' || fmt === 'workbook') {
+  if (fmt === 'clean' || fmt === 'all') {
+    tasks.push({
+      name: cleanBase,
+      type: 'clean',
+      isAnswerKey: false
+    });
+  }
+  if (fmt === 'clean-reference' || fmt === 'clean-answers' || fmt === 'all') {
+    tasks.push({
+      name: `${cleanBase}_Reference`,
+      type: 'clean',
+      isAnswerKey: true
+    });
+  }
+  if (fmt === 'all' || fmt === 'kids' || fmt === 'workbook') {
     tasks.push({
       name: `Note_Reading_Workbook_Kids_${resolvedLocale}`,
       type: 'workbook',
       isAnswerKey: false
     });
   }
-  if (fmt === 'all' || fmt === 'workbook-answers') {
+  if (fmt === 'all' || fmt === 'kids' || fmt === 'workbook-answers') {
     tasks.push({
       name: `Note_Reading_Workbook_Answer_Key_${resolvedLocale}`,
       type: 'workbook',
@@ -183,7 +213,7 @@ async function run() {
   }
 
   if (tasks.length === 0) {
-    console.error(`Error: Unknown format "${options.format}". Allowed values: workbook, workbook-answers, single, single-answers, all.`);
+    console.error(`Error: Unknown format "${options.format}". Allowed values: clean, clean-reference, workbook, workbook-answers, single, single-answers, kids, all.`);
     process.exit(1);
   }
 
@@ -200,16 +230,24 @@ async function run() {
     const htmlFilePath = path.join(options.out, htmlFileName);
 
     let html;
-    if (task.type === 'workbook') {
+    if (task.type === 'clean') {
+      html = generateCleanSheetHtml({
+        exercises: dataset,
+        title: options.title,
+        locale: resolvedLocale,
+        isAnswerKey: task.isAnswerKey,
+        standalone: options.standalone
+      });
+    } else if (task.type === 'workbook') {
       html = generateWorkbookHtml({
-        exercises,
+        exercises: dataset,
         locale: resolvedLocale,
         isAnswerKey: task.isAnswerKey,
         standalone: options.standalone
       });
     } else {
       html = generateSinglePageHtml({
-        exercises,
+        exercises: dataset,
         locale: resolvedLocale,
         isAnswerKey: task.isAnswerKey,
         standalone: options.standalone
@@ -242,4 +280,4 @@ if (require.main === module) {
   run();
 }
 
-module.exports = { parseArgs };
+module.exports = { parseArgs, toSafeFileBase };

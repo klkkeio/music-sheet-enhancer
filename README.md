@@ -13,20 +13,15 @@
 
 ## 🌟 Highlights & Features
 
-- 🎼 **Vector Sharpness**: Reconstructs notes into pure SVG vector graphics using [VexFlow 5](https://www.vexflow.com/), completely eliminating photocopier grain, skew, and low-resolution blur.
-- 👶 **Kids Large-Print Workbook (`workbook`)**: 4-page spacious layout featuring oversized staves (`135px`), individual `#1`..`#n` numbered answer boxes, mnemonic cards, and motivational milestone footers.
-- 📄 **Single-Page Restored Sheet (`single`)**: Compact 1-page sheet restoring 7 staves with answer underline blanks for paper-saving daily practice.
-- 🔑 **Automated Answer Keys (`*-answers`)**: Paired answer workbooks and single sheets with bold pitch letters (`C`, `D`, `E`...) and solfège syllables (`do`, `re`, `mi`...) for teachers, parents, and self-checking students.
-- 🌐 **Multi-Lingual & Extensible (i18n)**:
-  - **English (`en`)**: Standard international music education terminology.
-  - **Traditional Chinese - Taiwan (`zh-TW`)**: 繁體中文（台灣習慣：姓名、練習卷、參考答案、高音譜號小秘笈）.
-  - **Traditional Chinese - Hong Kong (`zh-HK`)**: 繁體中文（香港習慣：姓名、工作紙、參考答案、高音譜號小錦囊）.
-  - **Simplified Chinese (`zh-CN`)**: 简体中文（姓名、练习卷、参考答案、高音谱号小秘籍）.
-  - **Extensible BCP 47 matching**: Auto-resolves culture variants (`en-US`, `en-AU`, `zh-Hant`, `zh-Hans`, `zh-SG`, `zh-MO`) and supports custom translation files (`--locale-file`).
-- ⚡ **Offline & Standalone**: Emits 100% self-contained HTML files (with embedded VexFlow bundle) that can be opened anywhere without internet or Node.js.
-- 🖨️ **Direct PDF Export**: Headless browser printing via Microsoft Edge, Google Chrome, or Chromium.
-- 🤖 **Universal AI Agent Skill**: Includes [`skills/music-sheet-enhancer/SKILL.md`](skills/music-sheet-enhancer/SKILL.md) compatible with Google Antigravity, Claude Code, Kiro, Cursor, Copilot, and OpenAI Codex.
-- 🛡️ **Security Hardened**: Built-in HTML sanitization, strict note pitch grammar validation, path traversal defense, and zero runtime vulnerabilities.
+- 🎼 **Faithful 1:1 Clean Restoration First (`clean`)**: Recreates blurry scans into crisp A4 VexFlow vector scores (`690px` wide staves) preserving original titles, fingerings, margin labels, and final double barlines — with **zero extra student headers, blanks, or descriptions**.
+- 🔤 **Clean Reference Key (`clean-reference`)**: Adds crystal-clear blue note letter names below each notehead when a reading reference is requested.
+- 👶 **On-Demand Kids Large-Print Workbook (`kids` / `workbook`)**: 4-page spacious layout featuring oversized staves (`135px`), `#1`..`#n` numbered answer boxes, mnemonic cards, and motivational milestone footers — generated only when requested.
+- 📄 **Single-Page Worksheet (`single` / `single-answers`)**: Compact 1-page practice worksheet restoring 7 staves with underline blanks or answer pills.
+- ✅ **Closed Verification Loop (`bin/verify.js`)**: Automated full-width (`x = 0`) scan extraction/deskewing, schema/count/stepwise (`±1`) mathematical checks, and stacked 1:1 raw-scan vs VexFlow comparison PDFs.
+- 🌐 **Multi-Lingual & Extensible (i18n)**: `en`, `zh-TW`, `zh-HK`, `zh-CN` + BCP 47 negotiation & custom dictionaries (`--locale-file`).
+- ⚡ **Offline & Standalone**: Emits 100% self-contained HTML files (embedded VexFlow) and direct A4 PDFs via Edge / Chrome / Chromium.
+- 🤖 **Universal AI Agent Skill**: Includes [`skills/music-sheet-enhancer/SKILL.md`](skills/music-sheet-enhancer/SKILL.md) with the verified multi-stage self-checking loop for Antigravity, Claude Code, Kiro, Cursor, Copilot, and Codex.
+- 🛡️ **Security Hardened**: HTML sanitization, strict note pitch grammar validation, `<script>` safe JSON escaping, and zero high-severity vulnerabilities.
 
 ---
 
@@ -55,32 +50,34 @@ npm install
 ### 2. Command-Line Usage (CLI)
 
 ```bash
-# Generate all sheets in Traditional Chinese (Taiwan) with PDFs
+# Default: Faithful 1:1 clean restoration (no extra descriptions)
+node bin/cli.js --data data/note-step-on-staff.json --out dist/note-step-on-the-staff --pdf
+
+# Optional Reference Key with note letters underneath
+node bin/cli.js --format clean-reference --data data/note-step-on-staff.json --out dist/note-step-on-the-staff --pdf
+
+# Kids Large-Print Workbook & Answer Key (when explicitly requested)
+node bin/cli.js --format kids --lang zh-HK --pdf
+
+# Verify dataset, stepwise intervals, and 1:1 scan comparison PDF
+node bin/verify.js --data data/note-step-on-staff.json --scan sheets/scan.pdf --angle -1.33 --stepwise --compare --out .verify-tmp
+node bin/verify.js --clean --out .verify-tmp
+
+# Generate all formats in Traditional Chinese (Taiwan) with PDFs
 node bin/cli.js --format all --lang zh-TW --pdf
-
-# Generate 4-page Kids Workbook in Traditional Chinese (Hong Kong)
-node bin/cli.js --format workbook --lang zh-HK --pdf
-
-# Generate Single-page sheet in English
-node bin/cli.js --format single --lang en --pdf
-
-# Generate Simplified Chinese Answer Key
-node bin/cli.js --format workbook-answers --lang zh-CN
-
-# Use custom exercises data file and output to a custom directory
-node bin/cli.js --data ./my-notes.json --out ./my-output --lang en --pdf
 ```
 
 ### 3. CLI Options Reference
 
 | Flag | Description | Default |
 |:---|:---|:---|
-| `-f, --format <type>` | Target output: `workbook`, `workbook-answers`, `single`, `single-answers`, or `all` | `all` |
+| `-f, --format <type>` | `clean`, `clean-reference`, `kids`, `workbook`, `workbook-answers`, `single`, `single-answers`, `all` | `clean` |
 | `-l, --lang <code>` | Culture / language code (`en`, `zh-TW`, `zh-HK`, `zh-CN`, `en-US`, etc.) | `en` |
 | `-d, --data <file>` | Path to exercises JSON dataset | `data/note-exercises.json` |
 | `-o, --out <dir>` | Destination directory | `dist` |
+| `-t, --title <text>` | Sheet title override for `clean` / `clean-reference` | dataset or locale |
 | `--pdf` | Compile directly to PDF via headless browser (Edge / Chrome) | `false` |
-| `--no-html` | Delete temporary HTML files after PDF generation | `false` |
+| `--no-html` | Delete HTML files after PDF generation | `false` |
 | `--standalone` | Embed VexFlow inline for 100% self-contained offline HTML | `true` |
 | `--locale-file <file>` | Path to a custom locale dictionary JSON file | `null` |
 | `-h, --help` | Display help guide | |
@@ -165,10 +162,12 @@ music-sheet-enhancer/
 ├── .github/
 │   └── workflows/ci.yml       # Automated multi-OS tests & security audit
 ├── bin/
-│   └── cli.js                 # Command-line interface
+│   ├── cli.js                 # Command-line interface (clean default + workbook/single formats)
+│   └── verify.js              # Verification runner (scan crop, stepwise check, 1:1 compare PDF)
 ├── data/
 │   ├── note-exercises.json    # 7 transcribed exercises (131 whole notes)
-│   └── schema.json            # JSON Schema for exercises dataset
+│   ├── note-step-on-staff.json# Verified "Note Step On the Staff" dataset (173 notes)
+│   └── schema.json            # JSON Schema for exercises & clean sheet metadata
 ├── docs/
 │   ├── images/                # Visual previews for documentation
 │   └── EXERCISE_SCHEMA.md     # Guide for authoring custom exercise files
@@ -184,19 +183,21 @@ music-sheet-enhancer/
 │   └── zh-TW.json             # Traditional Chinese (Taiwan) dictionary
 ├── skills/
 │   └── music-sheet-enhancer/
-│       └── SKILL.md           # Universal Agent Skill for AI coding assistants
+│       └── SKILL.md           # Universal Agent Skill with mandatory self-verification loop
 ├── src/
 │   ├── index.js               # Library exports
-│   ├── generator.js           # HTML & SVG generation engine
+│   ├── generator.js           # HTML & SVG generation engine (Clean, Workbook, Single Page)
 │   ├── i18n.js                # Multi-lingual & culture resolution engine
 │   ├── pdf-renderer.js        # Headless browser PDF compiler
-│   └── validator.js           # Schema validation & XSS sanitization
+│   ├── validator.js           # Schema validation & XSS sanitization
+│   └── verifier.js            # Stepwise math check, scan extraction & visual comparison engine
 ├── tests/                     # Automated test suite (Node built-in test runner)
 │   ├── cli.test.js
 │   ├── generator.test.js
 │   ├── i18n.test.js
 │   ├── security.test.js
-│   └── validator.test.js
+│   ├── validator.test.js
+│   └── verifier.test.js
 ├── LICENSE                    # MIT License
 ├── package.json
 ├── README.md                  # Project documentation

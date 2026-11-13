@@ -4,6 +4,7 @@
 
 const NOTE_KEY_REGEX = /^[a-gA-G][b#]?\/[0-8]$/;
 const VALID_CLEFS = new Set(['treble', 'bass']);
+const VALID_END_BAR_TYPES = new Set(['single', 'end']);
 
 /**
  * Escape HTML special characters to prevent XSS injection
@@ -21,32 +22,43 @@ function escapeHtml(str) {
 }
 
 /**
- * Validate and sanitize an exercise dataset
- * @param {any} data - Raw exercises data
- * @returns {{ valid: boolean, errors: string[], sanitized: Array }}
+ * Validate and sanitize an exercise dataset (accepts either a plain array or { title, stepwise, exercises })
+ * @param {any} data - Raw exercises data or document wrapper object
+ * @returns {{ valid: boolean, errors: string[], sanitized: Array, meta: object }}
  */
 function validateExercises(data) {
   const errors = [];
+  let meta = { stepwise: false };
+  let rawList = data;
 
-  if (!Array.isArray(data)) {
+  if (data && typeof data === 'object' && !Array.isArray(data) && Array.isArray(data.exercises)) {
+    meta = {
+      title: typeof data.title === 'string' && data.title.trim() ? data.title.trim() : undefined,
+      subtitle: typeof data.subtitle === 'string' && data.subtitle.trim() ? data.subtitle.trim() : undefined,
+      stepwise: Boolean(data.stepwise)
+    };
+    rawList = data.exercises;
+  } else if (!Array.isArray(data)) {
     return {
       valid: false,
-      errors: ['Input exercises data must be an array'],
-      sanitized: []
+      errors: ['Input exercises data must be an array or an object with an exercises array'],
+      sanitized: [],
+      meta
     };
   }
 
-  if (data.length === 0) {
+  if (rawList.length === 0) {
     return {
       valid: false,
       errors: ['Exercises array must contain at least one exercise'],
-      sanitized: []
+      sanitized: [],
+      meta
     };
   }
 
   const sanitized = [];
 
-  data.forEach((ex, exIdx) => {
+  rawList.forEach((ex, exIdx) => {
     const prefix = `Exercise [${exIdx}]`;
 
     if (!ex || typeof ex !== 'object') {
@@ -59,6 +71,13 @@ function validateExercises(data) {
 
     if (!VALID_CLEFS.has(clef)) {
       errors.push(`${prefix} (id: ${id}): Invalid clef "${ex.clef}". Must be "treble" or "bass".`);
+    }
+
+    const rawEndBarType = ex.endBarType !== undefined && ex.endBarType !== null
+      ? String(ex.endBarType).toLowerCase().trim()
+      : 'single';
+    if (!VALID_END_BAR_TYPES.has(rawEndBarType)) {
+      errors.push(`${prefix} (id: ${id}): Invalid endBarType "${ex.endBarType}". Must be "single" or "end".`);
     }
 
     if (!Array.isArray(ex.notes) || ex.notes.length === 0) {
@@ -89,20 +108,34 @@ function validateExercises(data) {
       });
     });
 
-    sanitized.push({
+    const sanitizedItem = {
       id,
       clef,
       category: ex.category ? escapeHtml(String(ex.category).trim()) : 'mixed',
       title: ex.title ? escapeHtml(String(ex.title).trim()) : undefined,
       subtitle: ex.subtitle ? escapeHtml(String(ex.subtitle).trim()) : undefined,
+      endBarType: VALID_END_BAR_TYPES.has(rawEndBarType) ? rawEndBarType : 'single',
       notes: sanitizedNotes
-    });
+    };
+
+    if (ex.finger !== undefined && ex.finger !== null && String(ex.finger).trim() !== '') {
+      sanitizedItem.finger = String(ex.finger).trim();
+    }
+    if (ex.leftLabel !== undefined && ex.leftLabel !== null && String(ex.leftLabel).trim() !== '') {
+      sanitizedItem.leftLabel = String(ex.leftLabel).trim();
+    }
+    if (Number.isInteger(ex.expectedCount) && ex.expectedCount > 0) {
+      sanitizedItem.expectedCount = ex.expectedCount;
+    }
+
+    sanitized.push(sanitizedItem);
   });
 
   return {
     valid: errors.length === 0,
     errors,
-    sanitized
+    sanitized,
+    meta
   };
 }
 
@@ -110,5 +143,6 @@ module.exports = {
   validateExercises,
   escapeHtml,
   NOTE_KEY_REGEX,
-  VALID_CLEFS
+  VALID_CLEFS,
+  VALID_END_BAR_TYPES
 };

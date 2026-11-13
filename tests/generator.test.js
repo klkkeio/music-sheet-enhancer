@@ -2,10 +2,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { generateWorkbookHtml, generateSinglePageHtml } = require('../src/generator');
+const { generateCleanSheetHtml, generateWorkbookHtml, generateSinglePageHtml } = require('../src/generator');
 
 const exercises = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'data', 'note-exercises.json'), 'utf8')
+);
+const stepOnStaffDataset = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'data', 'note-step-on-staff.json'), 'utf8')
 );
 
 test('generator: generateWorkbookHtml produces valid worksheet HTML', () => {
@@ -136,4 +139,33 @@ test('generator: ensures language consistency without mixing Traditional and Sim
 
   // en uses English
   assert.ok(htmlEn.includes('Exercise 1 · Treble Clef [Notes on Lines]'));
+});
+
+test('generator: generateCleanSheetHtml produces faithful 1:1 clean score without extra descriptions', () => {
+  const htmlClean = generateCleanSheetHtml({
+    exercises: stepOnStaffDataset,
+    locale: 'en',
+    isAnswerKey: false,
+    standalone: false
+  });
+
+  assert.ok(htmlClean.includes('<span class="title">Note Step On the Staff</span>'));
+  assert.ok(htmlClean.includes('<div class="left-gutter">2</div>'));
+  assert.ok(htmlClean.includes('<div class="left-gutter">3</div>'));
+  assert.ok(htmlClean.includes('"endBarType":"end"'));
+  assert.ok(htmlClean.includes('const includeNoteNames = false;'));
+  // Zero workbook/worksheet extra clutter
+  assert.ok(!htmlClean.includes('Reference Key'));
+  assert.ok(!htmlClean.includes('Student'));
+  assert.ok(!htmlClean.includes('Every Good Boy'));
+  assert.ok(!htmlClean.includes('ans-letter'));
+
+  const htmlRef = generateCleanSheetHtml({
+    exercises: stepOnStaffDataset,
+    locale: 'en',
+    isAnswerKey: true,
+    standalone: false
+  });
+  assert.ok(htmlRef.includes('Reference Key'));
+  assert.ok(htmlRef.includes('const includeNoteNames = true;'));
 });

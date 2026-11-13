@@ -23,7 +23,7 @@
     "page1Footer": "🎵 琴童每日认音打卡 · 轻松掌握高音谱号五线与四间",
     "page2Footer": "🎵 恭喜完成高音谱号！现在进入低音谱号探险之旅",
     "page3Footer": "🎵 熟能生巧！低音谱号认得又快又准",
-    "page4Footer": "🏆 太棒了！你已经顺利完成全部 131 个音符的认音练习！",
+    "page4Footer": "🏆 太棒了！你已经顺利完成全部 {total} 个音符的认音练习！",
     "tips": {
       "treble": "💡 高音谱号小秘籍：线音口诀：E - G - B - D - F (Every Good Boy Does Fine) | 间音口诀：F - A - C - E (FACE 脸庞)",
       "bass": "💡 低音谱号小秘籍：线音口诀：G - B - D - F - A (Good Boys Do Fine Always) | 间音口诀：A - C - E - G (All Cows Eat Grass 小牛吃草)"
@@ -49,6 +49,10 @@
     "subtitle": "仔细观察谱表上的每个音符并写出对应音名，注意区分高低音谱号。（无需钢琴）",
     "clefHint": "谱号提示：1~3 题 高音谱表(右手) | 4~7 题 低音谱表(左手)",
     "footer": "💡 口诀记忆：高音线 E-G-B-D-F · 高音间 F-A-C-E | 低音线 G-B-D-F-A · 低音间 A-C-E-G · 琴童识谱天天练"
+  },
+  "cleanSheet": {
+    "title": "五线谱原谱还原",
+    "referenceBadge": "音名参考"
   },
   "exercises": {
     "rh": "右手 RH",
