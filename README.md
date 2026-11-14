@@ -206,6 +206,55 @@ music-sheet-enhancer/
 
 ---
 
+## 🤖 Using AI Agents (Workflow, Self-Verification Loop & Installation)
+
+### Skill vs. Legacy Workflows (Google Antigravity)
+In Google Antigravity, standalone `.agents/workflows/*.md` files are deprecated—modern **Agent Skills** (`skills/<name>/SKILL.md`) replace them by providing **slash commands (`/music-sheet-enhancer`)**, **automatic intent discovery**, and **bundled verification scripts (`bin/verify.js`, `src/verifier.js`)** in one unit.
+
+### Installing / Updating the Skill in Antigravity
+- **Run directly inside this repository**: Antigravity discovers `skills/music-sheet-enhancer/SKILL.md` automatically when this repository is open after running `npm install`.
+- **Standalone / workspace-only install in another project**: Copy `skills/music-sheet-enhancer/SKILL.md` into `<your-project>/.agents/skills/music-sheet-enhancer/SKILL.md`, copy `bin/`, `src/`, `locales/`, `data/`, and `package*.json` into `<your-project>/.agents/skills/music-sheet-enhancer/scripts/`, and run `npm install` inside that `scripts/` folder.
+- **Global install (via `agents-treasure` vendored catalog)**:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\scripts\update-vendored-skill.ps1 -Skill music-sheet-enhancer
+  powershell -ExecutionPolicy Bypass -File .\scripts\install-agents.ps1
+  ```
+  *(Then run `npm install` once inside `skills\music-sheet-enhancer\scripts\` so `sharp` is available globally for scan strip cropping.)*
+
+### How to Ask an AI Agent to Run the Full End-to-End Loop
+To prevent note-reading hallucinations on blurry scans, instruct the AI Agent to execute the **Two-Stage Delivery + Closed Verification Loop** below:
+
+1. **Extract & Crop from `x = 0`**: Deskew the scan and crop full-width staves without cutting off clefs, margin numbers, Note 1, or end barlines (`node bin/verify.js --scan ...`).
+2. **Transcribe + Domain Math Gate**: Record pitch keys in JSON (`docs/EXERCISE_SCHEMA.md`) and run `node bin/verify.js --data ... [--stepwise]` to catch wrong counts or unexpected pitch leaps.
+3. **Build Clean Edition First + 1:1 Stacked Visual Loop**: Generate `--format clean` (zero student boxes/tips/extra labels) and `compare_all.pdf` (`--compare`), inspect every stave note-by-note top-vs-bottom, and **loop until 100% exact**. Generate `--format kids` or `--format clean-reference` **only if explicitly requested**.
+4. **Final Deliverable PDF Check + Cleanup**: Inspect the final PDF in `dist/<slug>/`, run `npm test`, delete temporary verification files (`node bin/verify.js --clean`), and report only directly verified facts.
+
+#### Ready-to-Copy Prompt (English)
+```text
+Use /music-sheet-enhancer on @path/to/blurry_sheet.pdf and output to dist/<sheet-slug>.
+Strictly follow the Two-Stage & Self-Verification Loop:
+1. First produce ONLY the faithful 1:1 clean edition (--format clean) with zero extra descriptions, student headers, or worksheet blanks. Only generate kids or reference editions if I explicitly ask.
+2. Verification & Repair Loop:
+   - Step A: Deskew and crop full-width stave strips starting from x=0 (never clip clefs, margin labels, or Note 1).
+   - Step B: Transcribe to JSON and validate schema, note counts, and pitch intervals via `bin/verify.js`.
+   - Step C: Build the clean PDF and stacked `compare_all.pdf` (`--compare`), inspect every stave note-by-note against the raw scan, and loop fixing JSON until 100% identical.
+3. Final Check & Cleanup: Inspect the final output PDF visually, run `npm test`, run `bin/verify.js --clean` to delete all temporary scripts/images, and report only verified counts, note sequences, and file paths.
+```
+
+#### 直接複製用 Prompt 範本（繁體中文 / 廣東話）
+```text
+請用 /music-sheet-enhancer 幫我將 @[掃描檔案路徑] 清晰化，輸出到 dist/<資料夾名稱>，並嚴格執行「先純淨原譜 → 自我檢查修正迴圈 → 清理 → 匯報」流程：
+
+1. 輸出要求：第一步只產生最忠於原譜嘅「純淨 1:1 還原版」（--format clean），唔好加姓名/分數欄、口訣提示或額外解說；只有當我明確要求時，先額外做兒童版（kids）或音名參考版（clean-reference）。
+2. 自檢修復迴圈（Loop）：
+   - 步驟 A（全闊裁圖）：校正傾斜並從 x=0 完整裁切每一行（絕不可切走譜號、左側行號或第 1 粒音）。
+   - 步驟 B（數學規則檢查）：轉成 JSON 後執行 `node bin/verify.js --data ... [--stepwise]` 驗證 Schema、音數同級進音程。
+   - 步驟 C（1:1 視覺對比迴圈）：編譯乾淨 PDF 同上下對齊嘅 `compare_all.pdf`（`--compare`），逐行逐粒音核對原圖與 VexFlow 輸出；只要有任何 1 粒音、指法、行號或終止線唔啱，立即修改 JSON 並重跑對比，直到 100% 一致先停。
+3. 終檢、清場與匯報：打開最終輸出 PDF 檢查排版無重疊或截斷，執行 `npm test` 確保全部通過，清除所有臨時截圖同對比檔（`node bin/verify.js --clean`），最後只列出實際驗證過嘅每行音列、總數、測試結果同成品路徑。
+```
+
+---
+
 ## 🧪 Testing & Security
 
 Run automated unit, integration, and security tests:
