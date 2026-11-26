@@ -1046,6 +1046,7 @@ function generateCleanSheetHtml(options = {}) {
     id: ex.id,
     clef: ex.clef,
     finger: ex.finger || null,
+    leftLabel: ex.leftLabel || null,
     endBarType: ex.endBarType || 'single',
     keys: ex.notes.map(n => n.key),
     letters: ex.notes.map(n => n.letter || n.key.split('/')[0].toUpperCase())
@@ -1067,8 +1068,13 @@ function generateCleanSheetHtml(options = {}) {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    html, body {
+    html {
       margin: 0;
+      padding: 0;
+      background: white;
+    }
+    body {
+      margin: 0 auto;
       padding: 0;
       width: 210mm;
       height: 297mm;
@@ -1078,7 +1084,7 @@ function generateCleanSheetHtml(options = {}) {
     .page {
       width: 210mm;
       height: 297mm;
-      padding: 12mm 10mm 10mm 10mm;
+      padding: 12mm 12mm 10mm 12mm;
       margin: 0 auto;
       background: white;
       display: flex;
@@ -1124,18 +1130,8 @@ function generateCleanSheetHtml(options = {}) {
       width: 100%;
       height: 114px;
     }
-    .left-gutter {
-      width: 24px;
-      margin-right: 4px;
-      flex-shrink: 0;
-      font-size: 22px;
-      font-weight: 700;
-      color: #1e293b;
-      text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-    }
     .stave-canvas {
-      flex-grow: 1;
+      width: 100%;
       height: 114px;
     }
     .stave-canvas svg {
@@ -1145,11 +1141,18 @@ function generateCleanSheetHtml(options = {}) {
       overflow: visible;
     }
     .finger-number {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
-      font-weight: bold;
-      fill: #111827;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      font-weight: 400;
+      fill: #1f2937;
       text-anchor: middle;
+    }
+    .stave-label {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 12px;
+      font-weight: 400;
+      fill: #1f2937;
+      text-anchor: start;
     }
     .note-name {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -1170,7 +1173,6 @@ function generateCleanSheetHtml(options = {}) {
     <div class="staves-container">
       ${exercises.map(ex => `
         <div class="stave-row">
-          <div class="left-gutter">${ex.leftLabel ? escapeHtml(ex.leftLabel) : ''}</div>
           <div class="stave-canvas" id="stave-${ex.id}"></div>
         </div>
       `).join('')}
@@ -1206,6 +1208,15 @@ function generateCleanSheetHtml(options = {}) {
       Formatter.FormatAndDraw(ctx, stave, notes);
 
       const svg = div.querySelector('svg');
+
+      if (s.leftLabel) {
+        const labelTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        labelTxt.setAttribute('x', -1);
+        labelTxt.setAttribute('y', stave.getYForLine(0) - 14);
+        labelTxt.setAttribute('class', 'stave-label');
+        labelTxt.textContent = s.leftLabel;
+        svg.appendChild(labelTxt);
+      }
 
       if (s.finger && notes.length > 0) {
         const n1 = notes[0];

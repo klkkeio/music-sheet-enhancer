@@ -150,8 +150,10 @@ test('generator: generateCleanSheetHtml produces faithful 1:1 clean score withou
   });
 
   assert.ok(htmlClean.includes('<span class="title">Note Step On the Staff</span>'));
-  assert.ok(htmlClean.includes('<div class="left-gutter">2</div>'));
-  assert.ok(htmlClean.includes('<div class="left-gutter">3</div>'));
+  assert.ok(htmlClean.includes('"leftLabel":"2"'));
+  assert.ok(htmlClean.includes('"leftLabel":"3"'));
+  assert.ok(htmlClean.includes('stave-label'));
+  assert.ok(htmlClean.includes('font-weight: 400'));
   assert.ok(htmlClean.includes('"endBarType":"end"'));
   assert.ok(htmlClean.includes('const includeNoteNames = false;'));
   // Zero workbook/worksheet extra clutter

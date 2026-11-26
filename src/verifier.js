@@ -352,6 +352,8 @@ function buildComparisonSheet(options = {}) {
     .svg-wrap { width: 100%; }
     .svg-wrap svg { width: 100%; height: 122px; display: block; overflow: visible; }
     .idx-label { font-size: 9px; font-weight: bold; fill: #dc2626; text-anchor: middle; }
+    .finger-number { font-family: "Times New Roman", Georgia, serif; font-size: 14px; font-weight: 400; fill: #1f2937; text-anchor: middle; }
+    .stave-label { font-family: "Times New Roman", Georgia, serif; font-size: 12px; font-weight: 400; fill: #1f2937; text-anchor: start; }
     .note-name { font-size: 11px; font-weight: bold; fill: #2563eb; text-anchor: middle; }
   </style>
 </head>
@@ -393,6 +395,25 @@ function buildComparisonSheet(options = {}) {
       const notes = s.keys.map(k => new StaveNote({ clef: s.clef, keys: [k], duration: 'w' }));
       Formatter.FormatAndDraw(ctx, stave, notes);
       const svg = div.querySelector('svg');
+      if (s.leftLabel) {
+        const tLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        tLbl.setAttribute('x', -1);
+        tLbl.setAttribute('y', stave.getYForLine(0) - 12);
+        tLbl.setAttribute('class', 'stave-label');
+        tLbl.textContent = s.leftLabel;
+        svg.appendChild(tLbl);
+      }
+      if (s.finger && notes.length > 0) {
+        const n1 = notes[0];
+        const bx = n1.getNoteHeadBeginX ? n1.getNoteHeadBeginX() : n1.getAbsoluteX();
+        const ex = n1.getNoteHeadEndX ? n1.getNoteHeadEndX() : (bx + 16.88);
+        const tFin = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        tFin.setAttribute('x', (bx + ex) / 2);
+        tFin.setAttribute('y', Math.max(stave.getYForLine(4) + 14, n1.getYs()[0] + 16));
+        tFin.setAttribute('class', 'finger-number');
+        tFin.textContent = s.finger;
+        svg.appendChild(tFin);
+      }
       notes.forEach((sn, idx) => {
         const bx = sn.getNoteHeadBeginX ? sn.getNoteHeadBeginX() : sn.getAbsoluteX();
         const ex = sn.getNoteHeadEndX ? sn.getNoteHeadEndX() : (bx + 16.88);
