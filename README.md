@@ -211,15 +211,11 @@ music-sheet-enhancer/
 ### Skill vs. Legacy Workflows (Google Antigravity)
 In Google Antigravity, standalone `.agents/workflows/*.md` files are deprecated—modern **Agent Skills** (`skills/<name>/SKILL.md`) replace them by providing **slash commands (`/music-sheet-enhancer`)**, **automatic intent discovery**, and **bundled verification scripts (`bin/verify.js`, `src/verifier.js`)** in one unit.
 
-### Installing / Updating the Skill in Antigravity
-- **Run directly inside this repository**: Antigravity discovers `skills/music-sheet-enhancer/SKILL.md` automatically when this repository is open after running `npm install`.
-- **Standalone / workspace-only install in another project**: Copy `skills/music-sheet-enhancer/SKILL.md` into `<your-project>/.agents/skills/music-sheet-enhancer/SKILL.md`, copy `bin/`, `src/`, `locales/`, `data/`, and `package*.json` into `<your-project>/.agents/skills/music-sheet-enhancer/scripts/`, and run `npm install` inside that `scripts/` folder.
-- **Global install (via `agents-treasure` vendored catalog)**:
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File .\scripts\update-vendored-skill.ps1 -Skill music-sheet-enhancer
-  powershell -ExecutionPolicy Bypass -File .\scripts\install-agents.ps1
-  ```
-  *(Then run `npm install` once inside `skills\music-sheet-enhancer\scripts\` so `sharp` is available globally for scan strip cropping.)*
+### Installing as an AI Agent Plugin or Skill
+- **Google Antigravity (Plugin):** This repository ships a native root `plugin.json`. Link or copy the cloned folder into `~/.gemini/config/plugins/music-sheet-enhancer/` (or register it in `~/.gemini/config/plugins.json`), run `npm ci` once in the plugin folder, and toggle it on/off in Antigravity Customizations. Validate locally with `agy plugin validate . --strict`.
+- **Anthropic Claude Code (Plugin):** Load directly with `claude --plugin-dir /path/to/music-sheet-enhancer` (uses `.claude-plugin/plugin.json`).
+- **Run directly inside this repository:** Antigravity and other assistants discover `skills/music-sheet-enhancer/SKILL.md` automatically when this repository is open after running `npm install`.
+- **Global install (via `agents-treasure` companion `sources.json`):** `agents-treasure`'s `scripts/install-agents.ps1` automatically links `music-sheet-enhancer` as a plugin in Antigravity and as a skill across Claude Code, Kiro, Copilot, Codex, and `~/.agents`, and runs `npm ci`.
 
 ### How to Ask an AI Agent to Run the Full End-to-End Loop
 To prevent note-reading hallucinations on blurry scans, instruct the AI Agent to execute the **Two-Stage Delivery + Closed Verification Loop** below:

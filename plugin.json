@@ -1,0 +1,17 @@
+{
+  "name": "music-sheet-enhancer",
+  "displayName": "Music Sheet Enhancer",
+  "version": "1.0.0",
+  "description": "Vectorize, enhance, and verify blurry or scanned music sheets into faithful 1:1 VexFlow vector editions, plus on-demand kids workbooks, reference keys, and multi-lingual sheets (en, zh-TW, zh-HK, zh-CN).",
+  "author": {
+    "name": "klkkeio",
+    "url": "https://github.com/klkkeio"
+  },
+  "homepage": "https://github.com/klkkeio/music-sheet-enhancer#readme",
+  "repository": "https://github.com/klkkeio/music-sheet-enhancer",
+  "suggestedPrompts": [
+    "Enhance scan.pdf into a clean 1:1 vector music sheet and verify note-for-note",
+    "Generate a zh-HK kids music reading workbook and answer key from my verified dataset",
+    "Add aligned note letter names underneath each notehead as a clean-reference PDF"
+  ]
+}
