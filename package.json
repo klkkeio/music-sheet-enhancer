@@ -9,6 +9,11 @@
   "scripts": {
     "start": "node bin/cli.js",
     "verify": "node bin/verify.js",
+    "lint": "node bin/lint.js --all",
+    "lint:code": "node bin/lint.js --code",
+    "lint:music": "node bin/lint.js --music",
+    "lint:layout": "node bin/lint.js --layout",
+    "lint:ledger": "node bin/lint.js --ledger .verify-tmp/ledger.json",
     "test": "node --test",
     "audit": "npm audit --audit-level=high",
     "build:examples": "node bin/cli.js --format all --lang zh-TW --pdf"

@@ -6,7 +6,27 @@ const { generateCleanSheetHtml, generateWorkbookHtml, generateSinglePageHtml } =
 const { createTranslator, resolveLocale, registerLocale, loadLocaleFromFile, getAvailableLocales } = require('./i18n');
 const { validateExercises, escapeHtml } = require('./validator');
 const { renderHtmlToPdf, findBrowserExecutable } = require('./pdf-renderer');
-const { verifyNoteDataset, diatonicValue, buildComparisonSheet, cleanupTempDir } = require('./verifier');
+const {
+  verifyNoteDataset,
+  diatonicValue,
+  staffSlotLabel,
+  extractBoundaryAnchors,
+  normalizeDatasetStaves,
+  rasterizePdfPages,
+  measureStaveInkCentroid,
+  analyzeStaveInkShift,
+  buildBoundaryAuditSheet,
+  buildComparisonSheet,
+  initVerificationLedger,
+  updateVerificationLedger,
+  cleanupTempDir
+} = require('./verifier');
+const {
+  lintMusicDataset,
+  lintLayoutHtml,
+  lintVerificationLedger,
+  lintCodebase
+} = require('./linter');
 
 module.exports = {
   // Generation
@@ -14,11 +34,26 @@ module.exports = {
   generateWorkbookHtml,
   generateSinglePageHtml,
 
-  // Verification & Self-Check
+  // Verification & 5-Hop Self-Check
   verifyNoteDataset,
   diatonicValue,
+  staffSlotLabel,
+  extractBoundaryAnchors,
+  normalizeDatasetStaves,
+  rasterizePdfPages,
+  measureStaveInkCentroid,
+  analyzeStaveInkShift,
+  buildBoundaryAuditSheet,
   buildComparisonSheet,
+  initVerificationLedger,
+  updateVerificationLedger,
   cleanupTempDir,
+
+  // Automated Linting
+  lintMusicDataset,
+  lintLayoutHtml,
+  lintVerificationLedger,
+  lintCodebase,
 
   // PDF Rendering
   renderHtmlToPdf,

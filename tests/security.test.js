@@ -73,11 +73,15 @@ test('security: no sensitive tokens or environment secrets committed in repo', (
     'package.json',
     'src/index.js',
     'src/generator.js',
+    'src/tutorial-generator.js',
     'src/i18n.js',
+    'src/linter.js',
     'src/pdf-renderer.js',
     'src/validator.js',
     'src/verifier.js',
     'bin/cli.js',
+    'bin/build-tutorial.js',
+    'bin/lint.js',
     'bin/verify.js'
   ];
 

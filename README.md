@@ -17,7 +17,8 @@
 - 🔤 **Clean Reference Key (`clean-reference`)**: Adds crystal-clear blue note letter names below each notehead when a reading reference is requested.
 - 👶 **On-Demand Kids Large-Print Workbook (`kids` / `workbook`)**: 4-page spacious layout featuring oversized staves (`135px`), `#1`..`#n` numbered answer boxes, mnemonic cards, and motivational milestone footers — generated only when requested.
 - 📄 **Single-Page Worksheet (`single` / `single-answers`)**: Compact 1-page practice worksheet restoring 7 staves with underline blanks or answer pills.
-- ✅ **Closed Verification Loop (`bin/verify.js`)**: Automated full-width (`x = 0`) scan extraction/deskewing, schema/count/stepwise (`±1`) mathematical checks, and stacked 1:1 raw-scan vs VexFlow comparison PDFs.
+- ✅ **5-Hop Closed Verification Loop (`bin/verify.js`)**: Multi-page high-DPI PDF rasterisation (native `pdftoppm` + Windows WSL fallback), full-width (`x = 0`) + Head-4/Tail-4 boundary zoom crops, Hop 2 Quick Boundary Audit (`boundary_audit.pdf` with explicit staff-slot codes), vertical ink-centroid transposition checks, stacked 1:1 raw-vs-VexFlow comparisons, and a machine-checked `.verify-tmp/ledger.json`.
+- 🔎 **Automated Music & Layout Linter (`bin/lint.js` / `npm run lint`)**: Music-theory lint (schema, counts, `stepwise`/`maxInterval`, `lines`/`spaces`, rhythm beat sums, grand-staff parity, 5-finger transposition anchor warnings), headless Edge/Chrome DOM/SVG layout lint (heading segmentation Gestalt proximity ratio, SVG overlap/collision detection, arrowhead markers, A4 overflow), ledger gate, and code/doc sync lint.
 - 🌐 **Multi-Lingual & Extensible (i18n)**: `en`, `zh-TW`, `zh-HK`, `zh-CN` + BCP 47 negotiation & custom dictionaries (`--locale-file`).
 - ⚡ **Offline & Standalone**: Emits 100% self-contained HTML files (embedded VexFlow) and direct A4 PDFs via Edge / Chrome / Chromium.
 - 🤖 **Universal AI Agent Skill**: Includes [`skills/music-sheet-enhancer/SKILL.md`](skills/music-sheet-enhancer/SKILL.md) with the verified multi-stage self-checking loop for Antigravity, Claude Code, Kiro, Cursor, Copilot, and Codex.
@@ -59,9 +60,14 @@ node bin/cli.js --format clean-reference --data data/note-step-on-staff.json --o
 # Kids Large-Print Workbook & Answer Key (when explicitly requested)
 node bin/cli.js --format kids --lang zh-HK --pdf
 
-# Verify dataset, stepwise intervals, and 1:1 scan comparison PDF
-node bin/verify.js --data data/note-step-on-staff.json --scan sheets/scan.pdf --angle -1.33 --stepwise --compare --out .verify-tmp
+# 5-Hop Verification Loop: ingest scan, run Hop 1 music lint, Hop 2 First-4/Last-4 boundary audit, Hop 3 compare, Hop 4 layout lint
+node bin/verify.js --scan sheets/scan.pdf --dpi 240 --angle -1.33 --data data/note-step-on-staff.json --init-ledger --boundary --compare --out .verify-tmp
+node bin/lint.js --music data/note-step-on-staff.json --stepwise
+node bin/lint.js --layout dist/note-step-on-the-staff/
 node bin/verify.js --clean --out .verify-tmp
+
+# Run full code + music lint suite
+npm run lint
 
 # Generate all formats in Traditional Chinese (Taiwan) with PDFs
 node bin/cli.js --format all --lang zh-TW --pdf
@@ -163,7 +169,8 @@ music-sheet-enhancer/
 │   └── workflows/ci.yml       # Automated multi-OS tests & security audit
 ├── bin/
 │   ├── cli.js                 # Command-line interface (clean default + workbook/single formats)
-│   └── verify.js              # Verification runner (scan crop, stepwise check, 1:1 compare PDF)
+│   ├── lint.js                # Automated music-theory, DOM/SVG layout, ledger & code linter
+│   └── verify.js              # 5-Hop verification runner (multi-page scan crop, boundary audit, 1:1 compare, ledger)
 ├── data/
 │   ├── note-exercises.json    # 7 transcribed exercises (131 whole notes)
 │   ├── note-step-on-staff.json# Verified "Note Step On the Staff" dataset (173 notes)
@@ -188,9 +195,10 @@ music-sheet-enhancer/
 │   ├── index.js               # Library exports
 │   ├── generator.js           # HTML & SVG generation engine (Clean, Workbook, Single Page)
 │   ├── i18n.js                # Multi-lingual & culture resolution engine
+│   ├── linter.js              # Music-theory, headless DOM/SVG layout, ledger & codebase linter
 │   ├── pdf-renderer.js        # Headless browser PDF compiler
 │   ├── validator.js           # Schema validation & XSS sanitization
-│   └── verifier.js            # Stepwise math check, scan extraction & visual comparison engine
+│   └── verifier.js            # 5-Hop verification, staff-slot mapping, boundary audit & centroid shift engine
 ├── tests/                     # Automated test suite (Node built-in test runner)
 │   ├── cli.test.js
 │   ├── generator.test.js
@@ -217,45 +225,58 @@ In Google Antigravity, standalone `.agents/workflows/*.md` files are deprecated�
 - **Run directly inside this repository:** Antigravity and other assistants discover `skills/music-sheet-enhancer/SKILL.md` automatically when this repository is open after running `npm install`.
 - **Global install (via `agents-treasure` companion `sources.json`):** `agents-treasure`'s `scripts/install-agents.ps1` automatically links `music-sheet-enhancer` as a plugin in Antigravity and as a skill across Claude Code, Kiro, Copilot, Codex, and `~/.agents`, and runs `npm ci`.
 
-### How to Ask an AI Agent to Run the Full End-to-End Loop
-To prevent note-reading hallucinations on blurry scans, instruct the AI Agent to execute the **Two-Stage Delivery + Closed Verification Loop** below:
+### How to Ask an AI Agent to Run the Full 5-Hop Loop
+To prevent note-reading hallucinations and off-by-a-third stave shifts on blurry scans, instruct the AI Agent to execute the **Two-Stage Delivery + 5-Hop Closed Verification Loop** below:
 
-1. **Extract & Crop from `x = 0`**: Deskew the scan and crop full-width staves without cutting off clefs, margin numbers, Note 1, or end barlines (`node bin/verify.js --scan ...`).
-2. **Transcribe + Domain Math Gate**: Record pitch keys in JSON (`docs/EXERCISE_SCHEMA.md`) and run `node bin/verify.js --data ... [--stepwise]` to catch wrong counts or unexpected pitch leaps.
-3. **Build Clean Edition First + 1:1 Stacked Visual Loop**: Generate `--format clean` (zero student boxes/tips/extra labels) and `compare_all.pdf` (`--compare`), inspect every stave note-by-note top-vs-bottom, and **loop until 100% exact**. Generate `--format kids` or `--format clean-reference` **only if explicitly requested**.
-4. **Final Deliverable PDF Check + Cleanup**: Inspect the final PDF in `dist/<slug>/`, run `npm test`, delete temporary verification files (`node bin/verify.js --clean`), and report only directly verified facts.
+1. **Hop 0 — Multi-Page High-DPI Ingest (`x = 0` + Head4/Tail4 Crops)**: Rasterise every page at `>= 240 DPI`, deskew, crop full-width staves + `head4`/`tail4` zoom crops, and initialize `.verify-tmp/ledger.json` (`node bin/verify.js --scan ... --init-ledger`).
+2. **Hop 1 — Music-Theory Lint**: Transcribe to JSON and run `node bin/lint.js --music <data.json> [--stepwise | --max-interval N]` to validate schema, counts, lines/spaces, intervals, beat sums, and 5-finger transposition warnings.
+3. **Hop 2 — Quick Boundary Gate (First 4 & Last 4 Notes)**: Run `node bin/verify.js --data <data.json> --boundary` and inspect `boundary_audit.pdf` using explicit staff-slot codes (`L1–L5`, `S1–S4`) on **every stave** (including reused data). If any of the first 4 or last 4 notes disagrees, re-read the entire stave and loop back to Hop 1.
+4. **Hop 3 — Full 1:1 Note, Stem/Beam & Barline Audit**: Generate `--format clean` first + stacked `compare_all.pdf` (`--compare`), verify every middle note, stem/beam direction, double barline, fingering, and arrow annotation.
+5. **Hop 4 & Hop 5 — DOM/SVG Layout Lint + Pianist Evaluator + Cleanup**: Run `node bin/lint.js --layout dist/<slug>/` (enforcing heading segmentation proximity ratio, zero SVG overlaps, arrowheads, and A4 fit), dispatch an independent Pianist Evaluator subagent on multi-page/dense scores, verify `node bin/lint.js --ledger .verify-tmp/ledger.json`, `npm run lint`, and `npm test`, then clean up (`node bin/verify.js --clean`).
 
 #### Ready-to-Copy Prompt (English)
 ```text
 Use /music-sheet-enhancer on @path/to/blurry_sheet.pdf and output to dist/<sheet-slug>.
-Strictly follow the Two-Stage & Self-Verification Loop:
+Strictly follow the Two-Stage & 5-Hop Verification Loop:
 1. First produce ONLY the faithful 1:1 clean edition (--format clean) with zero extra descriptions, student headers, or worksheet blanks. Only generate kids or reference editions if I explicitly ask.
-2. Verification & Repair Loop:
-   - Step A: Deskew and crop full-width stave strips starting from x=0 (never clip clefs, margin labels, or Note 1).
-   - Step B: Transcribe to JSON and validate schema, note counts, and pitch intervals via `bin/verify.js`.
-   - Step C: Build the clean PDF and stacked `compare_all.pdf` (`--compare`), inspect every stave note-by-note against the raw scan, and loop fixing JSON until 100% identical.
-3. Final Check & Cleanup: Inspect the final output PDF visually, run `npm test`, run `bin/verify.js --clean` to delete all temporary scripts/images, and report only verified counts, note sequences, and file paths.
+2. Enforced 5-Hop Loop (tracked in .verify-tmp/ledger.json):
+   - Hop 0: Rasterise at >= 240 DPI and crop x=0 full strips + Head4/Tail4 zoom crops (`bin/verify.js --scan ... --init-ledger`).
+   - Hop 1: Transcribe to JSON and pass `node bin/lint.js --music ...` (schema, counts, intervals, beat sums).
+   - Hop 2: Quick Boundary Gate (`--boundary` -> `boundary_audit.pdf`): verify Clef, First 4 notes, Last 4 notes (with staff-slot codes L1-L5/S1-S4), and End Barline on every stave; if any fails, re-read the whole stave and loop back to Hop 1.
+   - Hop 3: Full 1:1 stacked audit (`--compare`) covering middle notes, stems/beams, double barlines, fingerings, and arrows.
+   - Hop 4: Pass headless DOM/SVG layout lint (`node bin/lint.js --layout dist/<sheet-slug>/`) for heading segmentation spacing, zero collisions, and A4 fit.
+   - Hop 5: Independent Pianist Evaluator sign-off (multi-page/dense sheets) + `node bin/lint.js --ledger .verify-tmp/ledger.json`.
+3. Final Check & Cleanup: Run `npm run lint` and `npm test`, delete temporary files (`node bin/verify.js --clean`), and report only verified counts, lint/test results, and file paths.
 ```
 
 #### 直接複製用 Prompt 範本（繁體中文 / 廣東話）
 ```text
-請用 /music-sheet-enhancer 幫我將 @[掃描檔案路徑] 清晰化，輸出到 dist/<資料夾名稱>，並嚴格執行「先純淨原譜 → 自我檢查修正迴圈 → 清理 → 匯報」流程：
+請用 /music-sheet-enhancer 幫我將 @[掃描檔案路徑] 清晰化，輸出到 dist/<資料夾名稱>，並嚴格執行「先純淨原譜 → 5-Hop 閉環驗證修復 → 自動 Lint → 清理 → 匯報」流程：
 
 1. 輸出要求：第一步只產生最忠於原譜嘅「純淨 1:1 還原版」（--format clean），唔好加姓名/分數欄、口訣提示或額外解說；只有當我明確要求時，先額外做兒童版（kids）或音名參考版（clean-reference）。
-2. 自檢修復迴圈（Loop）：
-   - 步驟 A（全闊裁圖）：校正傾斜並從 x=0 完整裁切每一行（絕不可切走譜號、左側行號或第 1 粒音）。
-   - 步驟 B（數學規則檢查）：轉成 JSON 後執行 `node bin/verify.js --data ... [--stepwise]` 驗證 Schema、音數同級進音程。
-   - 步驟 C（1:1 視覺對比迴圈）：編譯乾淨 PDF 同上下對齊嘅 `compare_all.pdf`（`--compare`），逐行逐粒音核對原圖與 VexFlow 輸出；只要有任何 1 粒音、指法、行號或終止線唔啱，立即修改 JSON 並重跑對比，直到 100% 一致先停。
-3. 終檢、清場與匯報：打開最終輸出 PDF 檢查排版無重疊或截斷，執行 `npm test` 確保全部通過，清除所有臨時截圖同對比檔（`node bin/verify.js --clean`），最後只列出實際驗證過嘅每行音列、總數、測試結果同成品路徑。
+2. 5-Hop 自檢修復迴圈（記錄喺 `.verify-tmp/ledger.json`）：
+   - Hop 0（高解析裁圖）：以 >= 240 DPI 擷取每一頁並從 x=0 裁切全闊行圖 + 開頭 4 粒音／結尾 4 粒音放大圖（`bin/verify.js --scan ... --init-ledger`）。
+   - Hop 1（樂理 Lint）：轉成 JSON 後通過 `node bin/lint.js --music ...`（檢查 Schema、音數、級進／音程上限、拍數總和）。
+   - Hop 2（首尾 4 音快速閘門）：產生 `boundary_audit.pdf`（`--boundary`），逐行核對譜號、開頭 4 粒音、結尾 4 粒音（標明線/間座標 L1-L5/S1-S4）同終止線；只要有 1 粒唔啱，必須重讀整行再由 Hop 1 循環修復。
+   - Hop 3（全行 1:1 細查）：對比 `compare_all.pdf`（`--compare`）檢查中間音符、符幹／符尾方向、雙小節線、指法同箭嘴標記。
+   - Hop 4（版面排版 Lint）：執行 `node bin/lint.js --layout dist/<資料夾名稱>/`，確保標題上方留白足夠（清晰分段）、零重疊及 A4 滿版無截斷。
+   - Hop 5（獨立鋼琴審核）：多頁或密集樂譜由獨立 Pianist Evaluator 子代理覆核，並通過 `node bin/lint.js --ledger .verify-tmp/ledger.json`。
+3. 終檢、清場與匯報：執行 `npm run lint` 同 `npm test` 全部通過後清除暫存檔（`node bin/verify.js --clean`），最後只列出實際驗證過嘅音數、Lint／測試結果同成品路徑。
 ```
 
 ---
 
-## 🧪 Testing & Security
+## 🧪 Testing, Linting & Security
 
-Run automated unit, integration, and security tests:
+Run automated linting, unit/integration tests, and security audits:
 
 ```bash
+# Run code & music-theory linters
+npm run lint
+
+# Run headless DOM/SVG layout linter on generated HTML
+node bin/lint.js --layout dist/<slug>/
+
 # Run test suite
 npm test
 

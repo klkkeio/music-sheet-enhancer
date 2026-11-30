@@ -8,6 +8,9 @@ dist/*
 # Verification workspaces & temporary artifacts
 .verify-tmp/
 _verify/
+.mse-lint-*.html
+boundary_audit.html
+boundary_audit.pdf
 compare_all.html
 compare_all.pdf
 verify_*.png
