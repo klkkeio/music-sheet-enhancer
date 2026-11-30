@@ -1,0 +1,923 @@
+{
+  "title": "Music Sheet Tutorial",
+  "slug": "music-sheet-tutorial",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "slug": "01-note-values",
+      "orientation": "portrait",
+      "type": "note-values",
+      "title": "Note Values",
+      "rows": [
+        {
+          "name": "Whole Note/Semibreve",
+          "duration": "w",
+          "slices": 4,
+          "shaded": [0, 1, 2, 3],
+          "beatsText": "= 4 Counts/Beats"
+        },
+        {
+          "name": "Half Note/Minim",
+          "duration": "h",
+          "slices": 4,
+          "shaded": [0, 1],
+          "beatsText": "= 2 Counts/Beats"
+        },
+        {
+          "name": "Quarter Note/Crotchet",
+          "duration": "q",
+          "slices": 4,
+          "shaded": [0],
+          "beatsText": "= 1 Count/Beat"
+        },
+        {
+          "name": "Eighth Note/Quaver",
+          "duration": "8",
+          "slices": 8,
+          "shaded": [0],
+          "beatsText": "= ½ Count/Beat"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "slug": "02-note-names",
+      "orientation": "portrait",
+      "type": "note-names",
+      "title": "Note Names",
+      "staves": [
+        {
+          "heading": "The Lines of Treble Staff",
+          "clef": "treble",
+          "notes": [
+            { "key": "e/4", "word": "Every" },
+            { "key": "g/4", "word": "Good" },
+            { "key": "b/4", "word": "Boy" },
+            { "key": "d/5", "word": "Deserves" },
+            { "key": "f/5", "word": "Fruit" }
+          ]
+        },
+        {
+          "heading": "The Spaces of Treble Staff - the spelling of \"FACE\"",
+          "clef": "treble",
+          "notes": [
+            { "key": "f/4", "word": "F" },
+            { "key": "a/4", "word": "A" },
+            { "key": "c/5", "word": "C" },
+            { "key": "e/5", "word": "E" }
+          ]
+        },
+        {
+          "heading": "The Lines of Bass Staff",
+          "clef": "bass",
+          "notes": [
+            { "key": "g/2", "word": "Good" },
+            { "key": "b/2", "word": "Boy" },
+            { "key": "d/3", "word": "Deserves" },
+            { "key": "f/3", "word": "Fruit" },
+            { "key": "a/3", "word": "Always" }
+          ]
+        },
+        {
+          "heading": "The Spaces of Bass Staff",
+          "clef": "bass",
+          "notes": [
+            { "key": "a/2", "word": "All" },
+            { "key": "c/3", "word": "Cows" },
+            { "key": "e/3", "word": "Eat" },
+            { "key": "g/3", "word": "Grass" }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "slug": "03-note-name-exercise",
+      "orientation": "portrait",
+      "type": "whole-note-drills",
+      "title": "Note Name Exercise",
+      "subtitle": [
+        "Practice looking at each note on the staff and work out",
+        "what note it is. Beware of which clef it is in. (No Piano Required)"
+      ],
+      "sourceFile": "note-exercises.json",
+      "leftLabels": [null, "2", "3", "4", "5", "6", "7"]
+    },
+    {
+      "pageNumber": 4,
+      "slug": "04-time-signatures",
+      "orientation": "portrait",
+      "type": "time-signatures",
+      "title": "Time Signatures",
+      "definition": "Definition: Indicates the metre of the piece",
+      "simpleTime": "Simple Time: 2/4, 3/4, 4/4, 3/8, 2/2",
+      "howItWorks": {
+        "heading": "How it works?",
+        "topRule": "Top number tells us how many beats in each bar",
+        "bottomRule": "Bottom number tells what kind of note gets 1 beat",
+        "exampleLabel": "Eg.",
+        "exampleTopNum": "2",
+        "exampleBottomNum": "4",
+        "exampleTopText": "There are 2 beats in each bar",
+        "exampleBottomText": "Quarter note/crotchet gets one count/beat"
+      },
+      "rhythmHeading": "Clap & Count the following rhythm:",
+      "rhythms": [
+        {
+          "timeSig": "4/4",
+          "bars": [
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "q", "count": "3" },
+              { "dur": "q", "count": "4" }
+            ],
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "h", "count": "3 4" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "q", "count": "2" },
+              { "dur": "h", "count": "3 4" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "q", "count": "2" },
+              { "dur": "h", "count": "3 4" }
+            ],
+            [
+              { "dur": "w", "count": "1 2 3 4" }
+            ]
+          ]
+        },
+        {
+          "timeSig": "3/4",
+          "bars": [
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "q", "count": "3" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "h", "count": "2 3" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "q", "count": "2" },
+              { "dur": "q", "count": "3" }
+            ],
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "q", "count": "3" }
+            ],
+            [
+              { "dur": "hd", "count": "1 2 3" }
+            ]
+          ]
+        },
+        {
+          "timeSig": "4/4",
+          "bars": [
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "h", "count": "3 4" }
+            ],
+            [
+              { "dur": "h", "count": "1 2" },
+              { "dur": "q", "count": "3" },
+              { "dur": "q", "count": "4" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "h", "count": "2 3" },
+              { "dur": "q", "count": "4" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "q", "count": "2" },
+              { "dur": "h", "count": "3 4" }
+            ]
+          ]
+        },
+        {
+          "timeSig": "2/2",
+          "bars": [
+            [
+              { "dur": "h", "count": "1" },
+              { "dur": "h", "count": "2" }
+            ],
+            [
+              { "dur": "h", "count": "1" },
+              { "dur": "q", "count": "2" },
+              { "dur": "q", "count": "&" }
+            ],
+            [
+              { "dur": "h", "count": "1" },
+              { "dur": "h", "count": "2" }
+            ],
+            [
+              { "dur": "q", "count": "1" },
+              { "dur": "q", "count": "&" },
+              { "dur": "h", "count": "2" }
+            ]
+          ]
+        },
+        {
+          "timeSig": "3/8",
+          "bars": [
+            [
+              { "dur": "8", "count": "1" },
+              { "dur": "8", "count": "2" },
+              { "dur": "8", "count": "3" }
+            ],
+            [
+              { "dur": "q", "count": "1 2" },
+              { "dur": "8", "count": "3" }
+            ],
+            [
+              { "dur": "8", "count": "1" },
+              { "dur": "q", "count": "2 3" }
+            ],
+            [
+              { "dur": "qd", "count": "1 2 3" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "slug": "05-how-notes-step-skip-or-repeat",
+      "orientation": "portrait",
+      "type": "interval-intro",
+      "title": "How Notes Step, Skip or Repeat",
+      "sections": [
+        {
+          "heading": "State how the notes step up or down on the staff",
+          "staves": [
+            {
+              "clef": "treble",
+              "keys": [
+                "e/4", "f/4", "g/4", "f/4", "e/4", "f/4", "g/4", "a/4",
+                "g/4", "a/4", "b/4", "a/4", "b/4", "c/5", "d/5", "c/5",
+                "b/4", "c/5", "a/4", "g/4", "a/4", "b/4", "a/4"
+              ],
+              "annotations": [
+                { "type": "step-arrow", "from": 0, "to": 1, "direction": "up", "label": "Step up" }
+              ]
+            },
+            {
+              "clef": "bass",
+              "keys": [
+                "g/3", "f/3", "e/3", "f/3", "e/3", "d/3", "e/3", "d/3",
+                "c/3", "b/2", "c/3", "d/3", "c/3", "b/2", "c/3", "d/3",
+                "c/3", "b/2", "a/2", "b/2", "c/3"
+              ],
+              "annotations": [
+                { "type": "step-arrow", "from": 0, "to": 1, "direction": "down", "label": "Step down" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "State how the notes skip up or down the staff",
+          "staves": [
+            {
+              "clef": "treble",
+              "keys": [
+                "e/4", "g/4", "b/4", "g/4", "b/4", "d/5", "b/4", "g/4",
+                "b/4", "g/4", "b/4", "d/5", "b/4", "g/4", "e/4", "g/4", "b/4"
+              ],
+              "annotations": [
+                { "type": "interval-arc", "from": 0, "to": 1, "label": "3rd" }
+              ]
+            },
+            {
+              "clef": "bass",
+              "keys": [
+                "g/2", "c/3", "a/2", "d/3", "b/2", "e/3", "a/3", "f/3",
+                "c/3", "e/3", "b/2", "g/2", "c/3", "f/3", "d/3"
+              ],
+              "annotations": [
+                { "type": "interval-arc", "from": 0, "to": 1, "label": "4th" },
+                { "type": "interval-arc", "from": 1, "to": 2, "label": "3rd" }
+              ]
+            },
+            {
+              "clef": "treble",
+              "keys": [
+                "e/4", "g/4", "c/5", "f/4", "b/4", "d/5", "g/4", "e/4",
+                "a/4", "e/5", "b/4", "g/4", "c/5", "f/4", "b/4", "e/4"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Notice how notes step, skip or repeat",
+          "staves": [
+            {
+              "clef": "treble",
+              "keys": [
+                "e/4", "g/4", "a/4", "f/4", "b/4", "c/5", "g/4", "g/4",
+                "f/4", "c/5", "a/4", "e/4", "c/5", "b/4", "b/4", "g/4",
+                "g/4", "c/5", "g/4"
+              ]
+            },
+            {
+              "clef": "bass",
+              "endBarType": "end",
+              "keys": [
+                "c/3", "e/3", "f/3", "a/3", "e/3", "e/3", "c/3", "d/3",
+                "g/3", "g/3", "e/3", "c/3", "b/2", "a/3", "g/3", "d/3",
+                "b/2", "c/3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "slug": "06-note-step-on-the-staff",
+      "orientation": "portrait",
+      "type": "whole-note-drills",
+      "title": "Note Step On the Staff",
+      "sourceFile": "note-step-on-staff.json"
+    },
+    {
+      "pageNumber": 7,
+      "slug": "07-note-step-and-skip-3rd",
+      "orientation": "portrait",
+      "type": "whole-note-drills",
+      "title": "Note Step & Skip 3rd",
+      "maxInterval": 2,
+      "staves": [
+        {
+          "clef": "treble",
+          "keys": [
+            "c/4", "e/4", "d/4", "f/4", "e/4", "f/4", "d/4", "e/4",
+            "c/4", "e/4", "g/4", "f/4", "e/4", "g/4", "f/4", "d/4",
+            "e/4", "c/4", "e/4", "g/4", "f/4", "e/4"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "2",
+          "keys": [
+            "a/4", "g/4", "f/4", "a/4", "g/4", "b/4", "a/4", "c/5",
+            "b/4", "g/4", "f/4", "a/4", "c/5", "b/4", "a/4", "c/5",
+            "b/4", "g/4", "f/4", "a/4", "c/5", "b/4", "g/4", "f/4", "a/4"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "3",
+          "keys": [
+            "g/4", "b/4", "d/5", "c/5", "b/4", "g/4", "b/4", "a/4",
+            "c/5", "d/5", "b/4", "c/5", "a/4", "g/4", "a/4", "c/5",
+            "d/5", "b/4", "a/4", "c/5", "b/4", "d/5", "b/4", "g/4"
+          ]
+        },
+        {
+          "clef": "bass",
+          "keys": [
+            "c/3", "e/3", "d/3", "c/3", "e/3", "g/3", "e/3", "c/3",
+            "d/3", "f/3", "e/3", "g/3", "f/3", "d/3", "c/3", "e/3",
+            "f/3", "g/3", "e/3", "d/3", "f/3", "e/3", "c/3", "d/3", "c/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "2",
+          "keys": [
+            "g/2", "b/2", "a/2", "c/3", "d/3", "c/3", "d/3", "b/2",
+            "g/2", "b/2", "a/2", "c/3", "d/3", "c/3", "b/2", "d/3",
+            "c/3", "a/2", "b/2", "g/2", "a/2", "c/3", "b/2", "d/3", "b/2", "g/2"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "3",
+          "keys": [
+            "f/3", "g/3", "a/3", "f/3", "a/3", "c/4", "b/3", "g/3",
+            "f/3", "a/3", "g/3", "b/3", "a/3", "c/4", "a/3", "f/3",
+            "g/3", "b/3", "a/3", "c/4", "a/3", "g/3", "f/3", "a/3", "f/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "4",
+          "endBarType": "end",
+          "keys": [
+            "a/2", "c/3", "b/2", "d/3", "e/3", "c/3", "d/3", "b/2",
+            "d/3", "e/3", "c/3", "d/3", "c/3", "e/3", "d/3", "b/2",
+            "a/2", "c/3", "b/2", "a/2", "c/3", "e/3", "d/3", "b/2", "c/3", "a/2"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "slug": "08-note-step-and-skip-3rd-and-4th",
+      "orientation": "portrait",
+      "type": "whole-note-drills",
+      "title": "Note Step & Skip 3rd + 4th",
+      "maxInterval": 3,
+      "staves": [
+        {
+          "clef": "treble",
+          "keys": [
+            "c/4", "e/4", "d/4", "g/4", "e/4", "c/4", "f/4", "g/4",
+            "d/4", "c/4", "e/4", "g/4", "f/4", "c/4", "d/4", "g/4",
+            "e/4", "d/4", "f/4", "c/4", "f/4", "g/4", "d/4", "c/4"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "2",
+          "keys": [
+            "c/5", "d/5", "f/5", "c/5", "f/5", "e/5", "g/5", "d/5",
+            "c/5", "e/5", "g/5", "d/5", "e/5", "c/5", "f/5", "g/5",
+            "d/5", "e/5", "c/5", "f/5", "e/5", "g/5", "d/5", "c/5"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "3",
+          "keys": [
+            "g/4", "b/4", "d/5", "c/5", "b/4", "d/5", "a/4", "c/5",
+            "g/4", "b/4", "a/4", "d/5", "c/5", "g/4", "c/5", "b/4",
+            "d/5", "a/4", "b/4", "d/5", "a/4", "c/5", "g/4", "b/4", "g/4"
+          ]
+        },
+        {
+          "clef": "bass",
+          "keys": [
+            "c/3", "e/3", "d/3", "f/3", "g/3", "e/3", "c/3", "d/3",
+            "g/3", "e/3", "d/3", "g/3", "f/3", "c/3", "e/3", "f/3",
+            "c/3", "e/3", "g/3", "f/3", "c/3", "f/3", "e/3", "g/3", "e/3", "c/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "2",
+          "keys": [
+            "c/4", "a/3", "g/3", "f/3", "a/3", "b/3", "g/3", "c/4",
+            "a/3", "f/3", "b/3", "g/3", "c/4", "g/3", "b/3", "a/3",
+            "c/4", "g/3", "b/3", "a/3", "c/4", "g/3", "f/3", "b/3", "g/3", "f/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "3",
+          "keys": [
+            "g/2", "c/3", "b/2", "a/2", "d/3", "b/2", "g/2", "a/2",
+            "d/3", "c/3", "g/2", "c/3", "b/2", "g/2", "c/3", "b/2",
+            "d/3", "a/2", "b/2", "g/2", "b/2", "d/3", "c/3", "b/2", "d/3", "a/2", "g/2"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "4",
+          "endBarType": "end",
+          "keys": [
+            "d/3", "e/3", "g/3", "f/3", "a/3", "e/3", "d/3", "g/3",
+            "f/3", "a/3", "e/3", "d/3", "g/3", "a/3", "e/3", "d/3",
+            "f/3", "e/3", "a/3", "f/3", "d/3", "g/3", "f/3", "a/3", "e/3", "g/3", "d/3"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 9,
+      "slug": "09-note-step-and-skip-up-to-5th",
+      "orientation": "portrait",
+      "type": "whole-note-drills",
+      "title": "Note Step & Skip up to 5th",
+      "maxInterval": 4,
+      "staves": [
+        {
+          "clef": "treble",
+          "keys": [
+            "c/4", "e/4", "g/4", "d/4", "e/4", "c/4", "g/4", "e/4",
+            "c/4", "f/4", "g/4", "d/4", "c/4", "e/4", "d/4", "g/4",
+            "d/4", "c/4", "g/4", "d/4", "f/4", "e/4", "d/4", "g/4"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "2",
+          "keys": [
+            "g/4", "d/5", "a/4", "c/5", "g/4", "c/5", "a/4", "b/4",
+            "g/4", "c/5", "b/4", "d/5", "g/4", "c/5", "a/4", "d/5",
+            "b/4", "a/4", "d/5", "g/4", "c/5", "a/4", "d/5", "b/4", "g/4"
+          ]
+        },
+        {
+          "clef": "treble",
+          "leftLabel": "3",
+          "keys": [
+            "c/5", "f/5", "e/5", "g/5", "c/5", "e/5", "d/5", "g/5",
+            "c/5", "e/5", "g/5", "d/5", "c/5", "g/5", "d/5", "g/5",
+            "e/5", "c/5", "f/5", "d/5", "g/5", "f/5", "c/5", "g/5", "e/5", "c/5"
+          ]
+        },
+        {
+          "clef": "bass",
+          "keys": [
+            "c/3", "g/3", "e/3", "d/3", "c/3", "f/3", "d/3", "g/3",
+            "c/3", "f/3", "d/3", "g/3", "c/3", "e/3", "d/3", "g/3",
+            "e/3", "c/3", "f/3", "d/3", "g/3", "c/3", "f/3", "c/3", "g/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "2",
+          "keys": [
+            "g/2", "d/3", "a/2", "g/2", "c/3", "d/3", "g/2", "c/3",
+            "a/2", "d/3", "a/2", "c/3", "g/2", "d/3", "a/2", "c/3",
+            "b/2", "d/3", "a/2", "c/3", "b/2", "d/3", "g/2", "c/3", "g/2"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "3",
+          "keys": [
+            "d/3", "g/3", "e/3", "a/3", "e/3", "d/3", "a/3", "f/3",
+            "e/3", "f/3", "d/3", "g/3", "f/3", "a/3", "e/3", "f/3",
+            "d/3", "a/3", "f/3", "d/3", "g/3", "e/3", "a/3", "f/3", "g/3", "d/3"
+          ]
+        },
+        {
+          "clef": "bass",
+          "leftLabel": "4",
+          "endBarType": "end",
+          "keys": [
+            "f/3", "c/4", "g/3", "b/3", "f/3", "c/4", "g/3", "f/3",
+            "c/4", "g/3", "a/3", "f/3", "b/3", "g/3", "c/4", "f/3",
+            "b/3", "g/3", "b/3", "f/3", "b/3", "a/3", "c/4", "f/3"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 10,
+      "slug": "10-finger-drills",
+      "orientation": "portrait",
+      "type": "grand-staff-drills",
+      "title": "Finger Drills",
+      "subtitle": [
+        "Make sure you do the following when playing these drills:",
+        "A: Lift Finger & Keep wrist still",
+        "B: Relax wrist & play even & clear"
+      ],
+      "timeSig": "2/4",
+      "beamGroupSize": 2,
+      "systems": [
+        {
+          "showTimeSig": true,
+          "endBarType": "single",
+          "bars": [
+            {
+              "rh": ["c/4:8", "d/4:8", "c/4:8", "d/4:8"],
+              "rhFingers": ["1", "2", "1", "2"],
+              "lh": ["c/3:8", "d/3:8", "c/3:8", "d/3:8"],
+              "lhFingers": ["5", "4", "5", "4"]
+            },
+            {
+              "rh": ["c/4:8", "d/4:8", "c/4:8", "d/4:8"],
+              "lh": ["c/3:8", "d/3:8", "c/3:8", "d/3:8"]
+            },
+            {
+              "rh": ["e/4:8", "d/4:8", "e/4:8", "d/4:8"],
+              "rhFingers": ["3", "2", "3", "2"],
+              "lh": ["e/3:8", "d/3:8", "e/3:8", "d/3:8"],
+              "lhFingers": ["3", "4", "3", "4"]
+            },
+            {
+              "rh": ["e/4:8", "d/4:8", "e/4:8", "d/4:8"],
+              "lh": ["e/3:8", "d/3:8", "e/3:8", "d/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "single",
+          "bars": [
+            {
+              "rh": ["e/4:8", "f/4:8", "e/4:8", "f/4:8"],
+              "rhFingers": ["3", "4", "3", "4"],
+              "lh": ["e/3:8", "f/3:8", "e/3:8", "f/3:8"],
+              "lhFingers": ["3", "2", "3", "2"]
+            },
+            {
+              "rh": ["e/4:8", "f/4:8", "e/4:8", "f/4:8"],
+              "lh": ["e/3:8", "f/3:8", "e/3:8", "f/3:8"]
+            },
+            {
+              "rh": ["g/4:8", "f/4:8", "g/4:8", "f/4:8"],
+              "rhFingers": ["5", "4", "5", "4"],
+              "lh": ["g/3:8", "f/3:8", "g/3:8", "f/3:8"],
+              "lhFingers": ["1", "2", "1", "2"]
+            },
+            {
+              "rh": ["g/4:8", "f/4:8", "g/4:8", "f/4:8"],
+              "lh": ["g/3:8", "f/3:8", "g/3:8", "f/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "repeat_end",
+          "bars": [
+            {
+              "rh": ["e/4:8", "f/4:8", "e/4:8", "f/4:8"],
+              "rhFingers": ["3", "4", "3", "4"],
+              "lh": ["e/3:8", "f/3:8", "e/3:8", "f/3:8"],
+              "lhFingers": ["3", "2", "3", "2"]
+            },
+            {
+              "rh": ["e/4:8", "f/4:8", "e/4:8", "f/4:8"],
+              "lh": ["e/3:8", "f/3:8", "e/3:8", "f/3:8"]
+            },
+            {
+              "rh": ["e/4:8", "d/4:8", "e/4:8", "d/4:8"],
+              "rhFingers": ["3", "2", "3", "2"],
+              "lh": ["e/3:8", "d/3:8", "e/3:8", "d/3:8"],
+              "lhFingers": ["3", "4", "3", "4"]
+            },
+            {
+              "rh": ["e/4:8", "d/4:8", "e/4:8", "d/4:8"],
+              "lh": ["e/3:8", "d/3:8", "e/3:8", "d/3:8"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 11,
+      "slug": "11-more-finger-drills",
+      "orientation": "portrait",
+      "type": "grand-staff-drills",
+      "title": "More Finger Drills",
+      "timeSig": "4/4",
+      "beamGroupSize": 2,
+      "compact": true,
+      "systems": [
+        {
+          "showTimeSig": true,
+          "endBarType": "end",
+          "bars": [
+            {
+              "endBarType": "end",
+              "rh": ["c/4:8", "e/4:8", "d/4:8", "f/4:8", "e/4:8", "g/4:8", "f/4:8", "d/4:8"],
+              "rhFingers": ["1", "3", "2", "4", "3", "5", "4", "2"],
+              "lh": ["c/3:8", "e/3:8", "d/3:8", "f/3:8", "e/3:8", "g/3:8", "f/3:8", "d/3:8"],
+              "lhFingers": ["5", "3", "4", "2", "3", "1", "2", "4"]
+            },
+            {
+              "rh": ["c/4:8", "g/4:8", "f/4:8", "g/4:8", "e/4:8", "f/4:8", "d/4:8", "e/4:8"],
+              "rhFingers": ["1", "5", "4", "5", "3", "4", "2", "3"],
+              "lh": ["c/3:8", "g/3:8", "f/3:8", "g/3:8", "e/3:8", "f/3:8", "d/3:8", "e/3:8"],
+              "lhFingers": ["5", "1", "2", "1", "3", "2", "4", "3"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:8", "e/4:8", "d/4:8", "e/4:8", "c/4:8", "d/4:8", "e/4:8", "f/4:8"],
+              "rhFingers": ["1", "", "", "", "", "", "", ""],
+              "lh": ["c/3:8", "e/3:8", "d/3:8", "e/3:8", "c/3:8", "d/3:8", "e/3:8", "f/3:8"],
+              "lhFingers": ["5", "", "", "", "", "", "", ""]
+            },
+            {
+              "rh": ["g/4:8", "e/4:8", "f/4:8", "e/4:8", "g/4:8", "f/4:8", "e/4:8", "d/4:8"],
+              "lh": ["g/3:8", "e/3:8", "f/3:8", "e/3:8", "g/3:8", "f/3:8", "e/3:8", "d/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:8", "d/4:8", "c/4:8", "d/4:8", "d/4:8", "e/4:8", "d/4:8", "f/4:8"],
+              "lh": ["c/3:8", "d/3:8", "c/3:8", "d/3:8", "d/3:8", "e/3:8", "d/3:8", "f/3:8"]
+            },
+            {
+              "rh": ["e/4:8", "f/4:8", "e/4:8", "g/4:8", "d/4:8", "e/4:8", "d/4:8", "f/4:8"],
+              "lh": ["e/3:8", "f/3:8", "e/3:8", "g/3:8", "d/3:8", "e/3:8", "d/3:8", "f/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["g/4:8", "f/4:8", "g/4:8", "e/4:8", "f/4:8", "e/4:8", "f/4:8", "d/4:8"],
+              "lh": ["g/3:8", "f/3:8", "g/3:8", "e/3:8", "f/3:8", "e/3:8", "f/3:8", "d/3:8"]
+            },
+            {
+              "rh": ["e/4:8", "d/4:8", "e/4:8", "c/4:8", "f/4:8", "e/4:8", "f/4:8", "d/4:8"],
+              "lh": ["e/3:8", "d/3:8", "e/3:8", "c/3:8", "f/3:8", "e/3:8", "f/3:8", "d/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:8", "e/4:8", "f/4:8", "g/4:8", "g/4:8", "f/4:8", "e/4:8", "d/4:8"],
+              "lh": ["c/3:8", "e/3:8", "f/3:8", "g/3:8", "g/3:8", "f/3:8", "e/3:8", "d/3:8"]
+            },
+            {
+              "rh": ["g/4:8", "f/4:8", "e/4:8", "d/4:8", "c/4:8", "d/4:8", "e/4:8", "f/4:8"],
+              "lh": ["g/3:8", "f/3:8", "e/3:8", "d/3:8", "c/3:8", "d/3:8", "e/3:8", "f/3:8"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:8", "e/4:8", "f/4:8", "g/4:8", "e/4:8", "f/4:8", "d/4:8", "e/4:8"],
+              "lh": ["c/3:8", "e/3:8", "f/3:8", "g/3:8", "e/3:8", "f/3:8", "d/3:8", "e/3:8"]
+            },
+            {
+              "rh": ["g/4:8", "e/4:8", "d/4:8", "c/4:8", "e/4:8", "d/4:8", "f/4:8", "e/4:8"],
+              "lh": ["g/3:8", "e/3:8", "d/3:8", "c/3:8", "e/3:8", "d/3:8", "f/3:8", "e/3:8"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 12,
+      "slug": "12-even-more-finger-drills",
+      "orientation": "landscape",
+      "type": "grand-staff-drills",
+      "title": "Even More Finger Drills",
+      "timeSig": "4/4",
+      "beamGroupSize": 0,
+      "systems": [
+        {
+          "showTimeSig": true,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:q", "d/4:q", "e/4:q", "f/4:q"],
+              "lh": ["c/3:q", "d/3:q", "e/3:q", "f/3:q"]
+            },
+            {
+              "rh": ["g/4:q", "e/4:q", "c/4:q", "e/4:q"],
+              "lh": ["g/3:q", "e/3:q", "c/3:q", "e/3:q"]
+            },
+            {
+              "rh": ["g/4:q", "f/4:q", "d/4:q", "e/4:q"],
+              "lh": ["g/3:q", "f/3:q", "d/3:q", "e/3:q"]
+            },
+            {
+              "rh": ["g/4:q", "d/4:q", "f/4:q", "g/4:q"],
+              "lh": ["g/3:q", "d/3:q", "f/3:q", "g/3:q"]
+            },
+            {
+              "rh": ["e/4:h", "c/4:h"],
+              "lh": ["e/3:h", "c/3:h"]
+            }
+          ]
+        },
+        {
+          "showTimeSig": false,
+          "endBarType": "end",
+          "bars": [
+            {
+              "rh": ["c/4:q", "e/4:q", "g/4:q", "e/4:q"],
+              "lh": ["c/3:q", "e/3:q", "g/3:q", "e/3:q"]
+            },
+            {
+              "rh": ["c/4:q", "g/4:q", "e/4:q", "c/4:q"],
+              "lh": ["c/3:q", "g/3:q", "e/3:q", "c/3:q"]
+            },
+            {
+              "rh": ["d/4:q", "f/4:q", "g/4:q", "e/4:q"],
+              "lh": ["d/3:q", "f/3:q", "g/3:q", "e/3:q"]
+            },
+            {
+              "rh": ["c/4:q", "e/4:q", "d/4:q", "f/4:q"],
+              "lh": ["c/3:q", "e/3:q", "d/3:q", "f/3:q"]
+            },
+            {
+              "rh": ["g/4:h", "c/4:h"],
+              "lh": ["g/3:h", "c/3:h"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 13,
+      "slug": "13-singing-exercise",
+      "orientation": "portrait",
+      "type": "singing-exercise",
+      "title": "Singing Exercise",
+      "subtitle": [
+        "Sing the following notes by using correct rhythm.",
+        "(Can also play this on piano as finger drills. Different types of fingering are shown below)"
+      ],
+      "timeSig": "4/4",
+      "systems": [
+        {
+          "showTimeSig": true,
+          "bars": [
+            {
+              "notes": ["c/4:q", "d/4:q", "e/4:8", "d/4:8", "c/4:q"],
+              "fingerRows": [
+                ["1", "2", "3", "2", "1"],
+                ["2", "3", "4", "3", "2"],
+                ["3", "4", "5", "4", "3"]
+              ]
+            },
+            { "notes": ["d/4:q", "e/4:q", "f/4:8", "e/4:8", "d/4:q"] },
+            { "notes": ["e/4:q", "f/4:q", "g/4:8", "f/4:8", "e/4:q"] }
+          ]
+        },
+        {
+          "bars": [
+            { "notes": ["f/4:q", "g/4:q", "a/4:8", "g/4:8", "f/4:q"] },
+            { "notes": ["g/4:q", "a/4:q", "b/4:8", "a/4:8", "g/4:q"] },
+            { "notes": ["a/4:q", "b/4:q", "c/5:8", "b/4:8", "a/4:q"] }
+          ]
+        },
+        {
+          "bars": [
+            { "notes": ["b/4:q", "c/5:q", "d/5:8", "c/5:8", "b/4:q"] },
+            { "notes": ["c/5:w"] },
+            { "notes": ["c/5:q", "b/4:q", "a/4:8", "c/5:8", "a/4:q"] }
+          ]
+        },
+        {
+          "bars": [
+            { "notes": ["b/4:q", "a/4:q", "g/4:8", "b/4:8", "g/4:q"] },
+            { "notes": ["a/4:q", "g/4:q", "f/4:8", "a/4:8", "f/4:q"] },
+            { "notes": ["g/4:q", "f/4:q", "e/4:8", "g/4:8", "e/4:q"] }
+          ]
+        },
+        {
+          "bars": [
+            { "notes": ["f/4:q", "e/4:q", "d/4:8", "f/4:8", "d/4:q"] },
+            { "notes": ["e/4:q", "d/4:q", "c/4:8", "e/4:8", "c/4:q"] },
+            { "notes": ["d/4:q", "c/4:q", "b/3:8", "d/4:8", "b/3:q"] }
+          ]
+        },
+        {
+          "narrow": true,
+          "endBarType": "repeat_end",
+          "bars": [
+            { "notes": ["c/4:w"] }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 14,
+      "slug": "14-singing-notes-on-the-staff",
+      "orientation": "landscape",
+      "type": "singing-notes",
+      "title": "Singing Notes on the Staff",
+      "subtitle": [
+        "When reading the notes on the staff you read the letter names (C D E F G).",
+        "When singing the notes you sing in Solfa (do re mi fa so)."
+      ],
+      "staves": [
+        {
+          "clef": "treble",
+          "endBarType": "end",
+          "topLabels": ["C", "D", "E", "F", "G"],
+          "bottomLabels": ["do", "re", "mi", "fa", "so"],
+          "keys": [
+            "c/4", "d/4", "e/4", "f/4", "g/4", "e/4", "c/4", "g/4",
+            "e/4", "d/4", "f/4", "c/4", "f/4", "d/4", "g/4", "e/4",
+            "f/4", "e/4", "c/4"
+          ]
+        },
+        {
+          "clef": "bass",
+          "endBarType": "end",
+          "topLabels": ["C", "D", "E", "F", "G"],
+          "bottomLabels": ["do", "re", "mi", "fa", "so"],
+          "keys": [
+            "c/3", "d/3", "e/3", "f/3", "g/3", "e/3", "c/3", "e/3",
+            "g/3", "c/3", "d/3", "f/3", "e/3", "g/3", "f/3", "d/3",
+            "g/3", "c/3", "f/3", "c/3"
+          ]
+        }
+      ]
+    }
+  ]
+}

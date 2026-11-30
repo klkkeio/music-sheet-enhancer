@@ -89,9 +89,9 @@
         "solfege": "mi"
       },
       {
-        "key": "b/4",
-        "letter": "B",
-        "solfege": "si"
+        "key": "d/5",
+        "letter": "D",
+        "solfege": "re"
       }
     ]
   },
@@ -165,9 +165,9 @@
         "solfege": "fa"
       },
       {
-        "key": "c/5",
-        "letter": "C",
-        "solfege": "do"
+        "key": "a/4",
+        "letter": "A",
+        "solfege": "la"
       },
       {
         "key": "e/5",
@@ -206,19 +206,19 @@
         "solfege": "fa"
       },
       {
-        "key": "f/5",
-        "letter": "F",
-        "solfege": "fa"
-      },
-      {
-        "key": "g/4",
-        "letter": "G",
-        "solfege": "sol"
-      },
-      {
         "key": "e/5",
         "letter": "E",
         "solfege": "mi"
+      },
+      {
+        "key": "a/4",
+        "letter": "A",
+        "solfege": "la"
+      },
+      {
+        "key": "f/5",
+        "letter": "F",
+        "solfege": "fa"
       },
       {
         "key": "e/4",
@@ -226,9 +226,9 @@
         "solfege": "mi"
       },
       {
-        "key": "b/4",
-        "letter": "B",
-        "solfege": "si"
+        "key": "c/5",
+        "letter": "C",
+        "solfege": "do"
       },
       {
         "key": "g/4",
@@ -246,9 +246,9 @@
         "solfege": "fa"
       },
       {
-        "key": "b/4",
-        "letter": "B",
-        "solfege": "si"
+        "key": "c/5",
+        "letter": "C",
+        "solfege": "do"
       },
       {
         "key": "f/5",
@@ -347,6 +347,11 @@
         "solfege": "re"
       },
       {
+        "key": "f/3",
+        "letter": "F",
+        "solfege": "fa"
+      },
+      {
         "key": "b/2",
         "letter": "B",
         "solfege": "si"
@@ -377,9 +382,9 @@
         "solfege": "si"
       },
       {
-        "key": "f/3",
-        "letter": "F",
-        "solfege": "fa"
+        "key": "a/3",
+        "letter": "A",
+        "solfege": "la"
       },
       {
         "key": "g/2",
@@ -463,11 +468,6 @@
         "solfege": "la"
       },
       {
-        "key": "g/3",
-        "letter": "G",
-        "solfege": "sol"
-      },
-      {
         "key": "e/3",
         "letter": "E",
         "solfege": "mi"
@@ -504,9 +504,9 @@
     "clef": "bass",
     "notes": [
       {
-        "key": "b/2",
-        "letter": "B",
-        "solfege": "si"
+        "key": "g/2",
+        "letter": "G",
+        "solfege": "sol"
       },
       {
         "key": "e/3",
@@ -514,6 +514,21 @@
         "solfege": "mi"
       },
       {
+        "key": "b/2",
+        "letter": "B",
+        "solfege": "si"
+      },
+      {
+        "key": "g/3",
+        "letter": "G",
+        "solfege": "sol"
+      },
+      {
+        "key": "a/2",
+        "letter": "A",
+        "solfege": "la"
+      },
+      {
         "key": "d/3",
         "letter": "D",
         "solfege": "re"
@@ -534,24 +549,9 @@
         "solfege": "fa"
       },
       {
-        "key": "a/3",
-        "letter": "A",
-        "solfege": "la"
-      },
-      {
-        "key": "c/3",
-        "letter": "C",
-        "solfege": "do"
-      },
-      {
-        "key": "f/3",
-        "letter": "F",
-        "solfege": "fa"
-      },
-      {
-        "key": "d/3",
-        "letter": "D",
-        "solfege": "re"
+        "key": "b/2",
+        "letter": "B",
+        "solfege": "si"
       },
       {
         "key": "e/3",
@@ -579,9 +579,9 @@
         "solfege": "la"
       },
       {
-        "key": "e/3",
-        "letter": "E",
-        "solfege": "mi"
+        "key": "d/3",
+        "letter": "D",
+        "solfege": "re"
       },
       {
         "key": "a/2",
@@ -589,9 +589,9 @@
         "solfege": "la"
       },
       {
-        "key": "d/3",
-        "letter": "D",
-        "solfege": "re"
+        "key": "f/3",
+        "letter": "F",
+        "solfege": "fa"
       }
     ]
   },
@@ -600,14 +600,14 @@
     "clef": "bass",
     "notes": [
       {
-        "key": "f/3",
-        "letter": "F",
-        "solfege": "fa"
+        "key": "e/3",
+        "letter": "E",
+        "solfege": "mi"
       },
       {
-        "key": "d/3",
-        "letter": "D",
-        "solfege": "re"
+        "key": "c/3",
+        "letter": "C",
+        "solfege": "do"
       },
       {
         "key": "g/3",
@@ -640,9 +640,9 @@
         "solfege": "la"
       },
       {
-        "key": "d/3",
-        "letter": "D",
-        "solfege": "re"
+        "key": "c/3",
+        "letter": "C",
+        "solfege": "do"
       },
       {
         "key": "g/2",
@@ -655,9 +655,9 @@
         "solfege": "sol"
       },
       {
-        "key": "d/3",
-        "letter": "D",
-        "solfege": "re"
+        "key": "b/2",
+        "letter": "B",
+        "solfege": "si"
       },
       {
         "key": "e/3",
@@ -665,9 +665,9 @@
         "solfege": "mi"
       },
       {
-        "key": "c/3",
-        "letter": "C",
-        "solfege": "do"
+        "key": "a/2",
+        "letter": "A",
+        "solfege": "la"
       },
       {
         "key": "a/3",
@@ -675,14 +675,19 @@
         "solfege": "la"
       },
       {
+        "key": "d/3",
+        "letter": "D",
+        "solfege": "re"
+      },
+      {
         "key": "f/3",
         "letter": "F",
         "solfege": "fa"
       },
       {
-        "key": "b/2",
-        "letter": "B",
-        "solfege": "si"
+        "key": "g/2",
+        "letter": "G",
+        "solfege": "sol"
       },
       {
         "key": "g/3",
