@@ -3,7 +3,7 @@
 [![CI & Security Audit](https://github.com/klkkeio/music-sheet-enhancer/actions/workflows/ci.yml/badge.svg)](https://github.com/klkkeio/music-sheet-enhancer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Security: 0 Vulnerabilities](https://img.shields.io/badge/Security-0_vulnerabilities-brightgreen.svg)](SECURITY.md)
-[![Node.js: >=18](https://img.shields.io/badge/node-%3E%3D18.0.0-green.svg)](package.json)
+[![Node.js: >=20.9](https://img.shields.io/badge/node-%3E%3D20.9.0-green.svg)](package.json)
 [![Languages](https://img.shields.io/badge/i18n-en%20%7C%20zh--TW%20%7C%20zh--HK%20%7C%20zh--CN-orange.svg)](locales/)
 
 > **Transform blurry photocopies and degraded music sheets into crystal-clear, publication-grade vector workbooks, single-page sheets, and automated answer keys.**  
