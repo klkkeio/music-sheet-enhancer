@@ -11,8 +11,10 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { pathToFileURL } = require('url');
 const { validateExercises, NOTE_KEY_REGEX, VALID_CLEFS } = require('./validator');
 const { findBrowserExecutable } = require('./pdf-renderer');
 const { diatonicValue, staffSlotLabel, extractBoundaryAnchors } = require('./verifier');
@@ -773,11 +775,25 @@ function lintLayoutHtml(htmlPath, options = {}) {
 
   // Write temp file in same directory so any relative scripts/assets resolve cleanly
   const tmpFile = path.join(path.dirname(resolved), `.mse-lint-${process.pid}-${Date.now()}.html`);
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mse-lint-profile-'));
   fs.writeFileSync(tmpFile, html, 'utf8');
 
   try {
-    const fileUrl = 'file:///' + tmpFile.replace(/\\/g, '/');
-    const res = spawnSync(browser, ['--headless', '--disable-gpu', '--virtual-time-budget=5000', '--dump-dom', fileUrl], {
+    const fileUrl = pathToFileURL(tmpFile).href;
+    const browserArgs = [
+      '--headless',
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      `--user-data-dir=${profileDir}`,
+      '--virtual-time-budget=5000',
+      '--dump-dom',
+      fileUrl
+    ];
+    if (process.platform === 'linux') {
+      browserArgs.unshift('--no-sandbox');
+    }
+    const res = spawnSync(browser, browserArgs, {
       encoding: 'utf8',
       timeout: options.timeout || 30000,
       maxBuffer: 25 * 1024 * 1024
@@ -812,6 +828,7 @@ function lintLayoutHtml(htmlPath, options = {}) {
     };
   } finally {
     try { fs.unlinkSync(tmpFile); } catch (_) {}
+    try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch (_) {}
   }
 }
 

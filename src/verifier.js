@@ -397,14 +397,19 @@ function verifyNoteDataset(data, options = {}) {
 
 /**
  * Convert a Windows absolute path (e.g. D:\Workspaces\foo) to a WSL path (/mnt/d/Workspaces/foo)
+ * Works identically on both Windows and POSIX (Linux/macOS) runtimes.
  * @param {string} winPath
  * @returns {string}
  */
 function toWslPath(winPath) {
-  const resolved = path.resolve(winPath);
-  const match = /^([A-Za-z]):[\\/](.*)$/.exec(resolved);
-  if (!match) return resolved.replace(/\\/g, '/');
-  return `/mnt/${match[1].toLowerCase()}/${match[2].replace(/\\/g, '/')}`;
+  const raw = String(winPath || '');
+  const normalized = /^[A-Za-z]:(?:[\\/]|$)/.test(raw)
+    ? path.win32.normalize(raw)
+    : path.resolve(raw);
+  const match = /^([A-Za-z]):(?:[\\/](.*))?$/.exec(normalized);
+  if (!match) return normalized.replace(/\\/g, '/');
+  const rest = (match[2] || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  return rest ? `/mnt/${match[1].toLowerCase()}/${rest}` : `/mnt/${match[1].toLowerCase()}`;
 }
 
 /**

@@ -165,6 +165,8 @@ test('verifier: parseVerifyArgs parses 5-Hop flags and page ranges', () => {
   assert.deepEqual(parsePageRange('7'), { firstPage: 7, lastPage: 7 });
   assert.deepEqual(parsePageRange('3-9'), { firstPage: 3, lastPage: 9 });
   assert.equal(toWslPath('D:\\Workspaces\\test\\file.pdf'), '/mnt/d/Workspaces/test/file.pdf');
+  assert.equal(toWslPath('C:/Users/demo/sheet.pdf'), '/mnt/c/Users/demo/sheet.pdf');
+  assert.equal(toWslPath('D:\\'), '/mnt/d');
 });
 
 test('verifier: normalizeDatasetStaves, boundary audit HTML, and ledger lifecycle work end-to-end', () => {
