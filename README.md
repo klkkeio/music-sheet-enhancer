@@ -14,6 +14,7 @@
 ## 🌟 Highlights & Features
 
 - 🎼 **Faithful 1:1 Clean Restoration First (`clean`)**: Recreates blurry scans into crisp A4 VexFlow vector scores (`690px` wide staves) preserving original titles, fingerings, margin labels, and final double barlines — with **zero extra student headers, blanks, or descriptions**.
+- 📚 **Multi-Page Mixed-Orientation Tutorial Renderer (`bin/build-tutorial.js`)**: Renders full multi-page portrait & landscape music tutorials (`src/tutorial-generator.js` + `data/music-sheet-tutorial.json`) covering note values, note names, whole-note drills, time signatures & rhythm clapping, step/skip interval intros, grand-staff finger drills, and singing/solfa exercises into individual PDFs plus a combined booklet PDF.
 - 🔤 **Clean Reference Key (`clean-reference`)**: Adds crystal-clear blue note letter names below each notehead when a reading reference is requested.
 - 👶 **On-Demand Kids Large-Print Workbook (`kids` / `workbook`)**: 4-page spacious layout featuring oversized staves (`135px`), `#1`..`#n` numbered answer boxes, mnemonic cards, and motivational milestone footers — generated only when requested.
 - 📄 **Single-Page Worksheet (`single` / `single-answers`)**: Compact 1-page practice worksheet restoring 7 staves with underline blanks or answer pills.
@@ -21,8 +22,8 @@
 - 🔎 **Automated Music & Layout Linter (`bin/lint.js` / `npm run lint`)**: Music-theory lint (schema, counts, `stepwise`/`maxInterval`, `lines`/`spaces`, rhythm beat sums, grand-staff parity, 5-finger transposition anchor warnings), headless Edge/Chrome DOM/SVG layout lint (heading segmentation Gestalt proximity ratio, SVG overlap/collision detection, arrowhead markers, A4 overflow), ledger gate, and code/doc sync lint.
 - 🌐 **Multi-Lingual & Extensible (i18n)**: `en`, `zh-TW`, `zh-HK`, `zh-CN` + BCP 47 negotiation & custom dictionaries (`--locale-file`).
 - ⚡ **Offline & Standalone**: Emits 100% self-contained HTML files (embedded VexFlow) and direct A4 PDFs via Edge / Chrome / Chromium.
-- 🤖 **Universal AI Agent Skill**: Includes [`skills/music-sheet-enhancer/SKILL.md`](skills/music-sheet-enhancer/SKILL.md) with the verified multi-stage self-checking loop for Antigravity, Claude Code, Kiro, Cursor, Copilot, and Codex.
-- 🛡️ **Security Hardened**: HTML sanitization, strict note pitch grammar validation, `<script>` safe JSON escaping, and zero high-severity vulnerabilities.
+- 🤖 **Universal AI Agent Plugin & Skill**: Ships root `plugin.json` (Antigravity), `.claude-plugin/plugin.json` (Claude Code), and [`skills/music-sheet-enhancer/SKILL.md`](skills/music-sheet-enhancer/SKILL.md) with the verified 5-Hop self-checking loop for Antigravity, Claude Code, Kiro, Cursor, Copilot, and Codex.
+- 🛡️ **Security Hardened**: HTML sanitization, strict note pitch grammar validation, `<script>` safe JSON escaping, zero-shell `spawnSync` argv execution, and zero high-severity vulnerabilities.
 
 ---
 
@@ -71,9 +72,14 @@ npm run lint
 
 # Generate all formats in Traditional Chinese (Taiwan) with PDFs
 node bin/cli.js --format all --lang zh-TW --pdf
+
+# Build all 14 individual tutorial pages + combined mixed-orientation booklet PDF
+node bin/build-tutorial.js
 ```
 
 ### 3. CLI Options Reference
+
+#### Main Generator (`bin/cli.js`)
 
 | Flag | Description | Default |
 |:---|:---|:---|
@@ -89,6 +95,42 @@ node bin/cli.js --format all --lang zh-TW --pdf
 | `-h, --help` | Display help guide | |
 | `-v, --version` | Display version | |
 
+#### 5-Hop Verification Runner (`bin/verify.js`)
+
+| Flag | Description | Default |
+|:---|:---|:---|
+| `-d, --data <file>` | Single-sheet or multi-page tutorial JSON dataset to validate | `null` |
+| `-s, --scan <pdf\|img>` | Source scanned PDF (single/multi-page) or image to deskew & crop from `x=0` | `null` |
+| `-o, --out <dir>` | Temporary verification output directory | `.verify-tmp` |
+| `--dpi <num>` | Rasterisation DPI for PDF scans | `240` |
+| `--pages <from>-<to>` | 1-based page range for multi-page PDFs (e.g. `5-8` or `7`) | all pages |
+| `--angle <deg>` | Deskew rotation in degrees | `0` |
+| `--stepwise` | Enforce strict `±1` diatonic stepwise adjacent intervals | dataset flag |
+| `--max-interval <n>` | Enforce adjacent intervals in `[1..n]` (e.g. `2` for 3rds, `3` for 4ths) | `null` |
+| `--boundary` | Generate Hop 2 Quick Boundary Audit (`boundary_audit.html/.pdf`) | `false` |
+| `--compare` | Generate Hop 3 1:1 stacked `compare_all.html/.pdf` | `false` |
+| `--init-ledger` | Create or reset `.verify-tmp/ledger.json` for the dataset | `false` |
+| `--mark-hop <hop>` | Update ledger hop status (`hop0_ingest`..`hop5_evaluator`) | `null` |
+| `--target <uid>` | Optional stave/page target for `--mark-hop` (e.g. `p05-s7` or `p05`) | `null` |
+| `--status <PASS\|FAIL>` | Status value for `--mark-hop` | `null` |
+| `--reason <text>` | Optional failure reason or notes for `--mark-hop` | `null` |
+| `--no-pdf` | Skip compiling comparison/boundary HTML to PDF | `false` |
+| `--clean` | Delete the temporary verification directory (`--out`) | `false` |
+
+#### Automated Linter (`bin/lint.js`)
+
+| Flag | Description | Default |
+|:---|:---|:---|
+| `--music [file]` | Lint music dataset JSON (single-sheet or tutorial; defaults to all `data/*.json`) | off |
+| `--layout <file\|dir>` | Run headless browser DOM/SVG layout & heading segmentation lint on HTML file(s) | `null` |
+| `--ledger <file>` | Validate Hop 0–5 verification ledger (`.verify-tmp/ledger.json`) | `null` |
+| `--code` | Lint JS syntax, JSON data/locales/manifests, and `SKILL.md` CLI sync | off |
+| `--all` | Run `--code` and `--music` across all repo datasets (default if no flags passed) | on if empty |
+| `--stepwise` | Enforce strict `±1` stepwise check when linting a single-sheet `--music` file | dataset flag |
+| `--max-interval <n>` | Enforce max adjacent interval `[1..n]` when linting `--music` | `null` |
+| `--strict-browser` | Fail instead of skipping if no headless browser is available for `--layout` | `false` |
+| `--json` | Emit machine-readable JSON report | `false` |
+
 ---
 
 ## 📦 Programmatic API
@@ -96,36 +138,53 @@ node bin/cli.js --format all --lang zh-TW --pdf
 You can use `music-sheet-enhancer` as a library in your own Node.js applications:
 
 ```javascript
+const fs = require('fs');
 const {
+  // HTML generation (Clean, Kids Workbook, Single Page)
+  generateCleanSheetHtml,
   generateWorkbookHtml,
   generateSinglePageHtml,
+
+  // 5-Hop Verification & Automated Linting
+  verifyNoteDataset,
+  staffSlotLabel,
+  extractBoundaryAnchors,
+  buildBoundaryAuditSheet,
+  lintMusicDataset,
+  lintLayoutHtml,
+  lintVerificationLedger,
+
+  // PDF rendering & i18n
   renderHtmlToPdf,
   createTranslator,
   registerLocale
 } = require('music-sheet-enhancer');
 
-const exercises = require('./data/note-exercises.json');
+const dataset = require('./data/note-step-on-staff.json');
 
-// 1. Generate Kids Workbook HTML
-const workbookHtml = generateWorkbookHtml({
-  exercises,
-  locale: 'zh-TW',
+// 1. Validate music-theory constraints (schema, counts, stepwise/intervals, transposition anchors)
+const musicLint = lintMusicDataset(dataset);
+if (!musicLint.valid) throw new Error('Music-theory lint failed');
+
+// 2. Generate faithful 1:1 clean score HTML (or Kids Workbook / Single Page)
+const cleanHtml = generateCleanSheetHtml({
+  exercises: dataset,
+  locale: 'en',
   isAnswerKey: false,
   standalone: true
 });
+fs.writeFileSync('output.html', cleanHtml, 'utf8');
 
-// 2. Generate Answer Key HTML
-const answerKeyHtml = generateWorkbookHtml({
-  exercises,
-  locale: 'zh-TW',
-  isAnswerKey: true,
-  standalone: true
-});
-
-// 3. Compile directly to PDF
-const fs = require('fs');
-fs.writeFileSync('output.html', workbookHtml);
+// 3. Run headless DOM/SVG layout lint & compile directly to PDF
+const layoutLint = lintLayoutHtml('output.html');
+if (!layoutLint.valid) throw new Error('Layout lint failed');
 renderHtmlToPdf('output.html', 'output.pdf');
+```
+
+For multi-page mixed-orientation tutorials (`data/music-sheet-tutorial.json`), use `src/tutorial-generator.js`:
+
+```javascript
+const { resolvePageData, generateTutorialHtml } = require('music-sheet-enhancer/src/tutorial-generator');
 ```
 
 ---
@@ -165,51 +224,58 @@ To add a new language (e.g. Japanese, Spanish, German):
 
 ```
 music-sheet-enhancer/
+├── .claude-plugin/
+│   └── plugin.json              # Claude Code plugin manifest
 ├── .github/
-│   └── workflows/ci.yml       # Automated multi-OS tests & security audit
+│   └── workflows/ci.yml         # Automated multi-OS tests, lint & security audit
 ├── bin/
-│   ├── cli.js                 # Command-line interface (clean default + workbook/single formats)
-│   ├── lint.js                # Automated music-theory, DOM/SVG layout, ledger & code linter
-│   └── verify.js              # 5-Hop verification runner (multi-page scan crop, boundary audit, 1:1 compare, ledger)
+│   ├── build-tutorial.js        # Builds 14 individual tutorial PDFs + combined mixed-orientation booklet
+│   ├── cli.js                   # Command-line interface (clean default + workbook/single formats)
+│   ├── lint.js                  # Automated music-theory, DOM/SVG layout, ledger & code linter
+│   └── verify.js                # 5-Hop verification runner (multi-page scan crop, boundary audit, 1:1 compare, ledger)
 ├── data/
-│   ├── note-exercises.json    # 7 transcribed exercises (131 whole notes)
-│   ├── note-step-on-staff.json# Verified "Note Step On the Staff" dataset (173 notes)
-│   └── schema.json            # JSON Schema for exercises & clean sheet metadata
+│   ├── music-sheet-tutorial.json# Verified 14-page mixed-orientation tutorial dataset (76 staves, 1,450 notes)
+│   ├── note-exercises.json      # 7 transcribed exercises (132 whole notes)
+│   ├── note-step-on-staff.json  # Verified "Note Step On the Staff" dataset (7 staves, 173 notes)
+│   └── schema.json              # JSON Schema for exercises & clean sheet metadata
 ├── docs/
-│   ├── images/                # Visual previews for documentation
-│   └── EXERCISE_SCHEMA.md     # Guide for authoring custom exercise files
-├── examples/                  # Ready-to-print sample PDFs
+│   ├── images/                  # Visual previews for documentation
+│   └── EXERCISE_SCHEMA.md       # Guide for authoring single-sheet & multi-page tutorial datasets
+├── examples/                    # Ready-to-print sample PDFs
 │   ├── Note_Name_Exercise_Kids_Large.pdf
 │   ├── Note_Name_Exercise_Answer_Key.pdf
 │   ├── Note_Name_Exercise_Single_Page.pdf
 │   └── Note_Name_Exercise_Single_Page_Answers.pdf
 ├── locales/
-│   ├── en.json                # English dictionary
-│   ├── zh-CN.json             # Simplified Chinese dictionary
-│   ├── zh-HK.json             # Traditional Chinese (Hong Kong) dictionary
-│   └── zh-TW.json             # Traditional Chinese (Taiwan) dictionary
+│   ├── en.json                  # English dictionary
+│   ├── zh-CN.json               # Simplified Chinese dictionary
+│   ├── zh-HK.json               # Traditional Chinese (Hong Kong) dictionary
+│   └── zh-TW.json               # Traditional Chinese (Taiwan) dictionary
 ├── skills/
 │   └── music-sheet-enhancer/
-│       └── SKILL.md           # Universal Agent Skill with mandatory self-verification loop
+│       └── SKILL.md             # Universal Agent Skill with mandatory 5-Hop self-verification loop
 ├── src/
-│   ├── index.js               # Library exports
-│   ├── generator.js           # HTML & SVG generation engine (Clean, Workbook, Single Page)
-│   ├── i18n.js                # Multi-lingual & culture resolution engine
-│   ├── linter.js              # Music-theory, headless DOM/SVG layout, ledger & codebase linter
-│   ├── pdf-renderer.js        # Headless browser PDF compiler
-│   ├── validator.js           # Schema validation & XSS sanitization
-│   └── verifier.js            # 5-Hop verification, staff-slot mapping, boundary audit & centroid shift engine
-├── tests/                     # Automated test suite (Node built-in test runner)
+│   ├── index.js                 # Library exports
+│   ├── generator.js             # HTML & SVG generation engine (Clean, Workbook, Single Page)
+│   ├── i18n.js                  # Multi-lingual & culture resolution engine
+│   ├── linter.js                # Music-theory, headless DOM/SVG layout, ledger & codebase linter
+│   ├── pdf-renderer.js          # Headless browser PDF compiler
+│   ├── tutorial-generator.js    # Multi-page mixed-orientation tutorial HTML/VexFlow renderer
+│   ├── validator.js             # Schema validation & XSS sanitization
+│   └── verifier.js              # 5-Hop verification, staff-slot mapping, boundary audit & centroid shift engine
+├── tests/                       # Automated test suite (Node built-in test runner)
 │   ├── cli.test.js
 │   ├── generator.test.js
 │   ├── i18n.test.js
+│   ├── linter.test.js
 │   ├── security.test.js
 │   ├── validator.test.js
 │   └── verifier.test.js
-├── LICENSE                    # MIT License
+├── LICENSE                      # MIT License
 ├── package.json
-├── README.md                  # Project documentation
-└── SECURITY.md                # Security policy & vulnerability reporting
+├── plugin.json                  # Google Antigravity plugin manifest
+├── README.md                    # Project documentation
+└── SECURITY.md                  # Security policy & vulnerability reporting
 ```
 
 ---
@@ -217,7 +283,7 @@ music-sheet-enhancer/
 ## 🤖 Using AI Agents (Workflow, Self-Verification Loop & Installation)
 
 ### Skill vs. Legacy Workflows (Google Antigravity)
-In Google Antigravity, standalone `.agents/workflows/*.md` files are deprecated—modern **Agent Skills** (`skills/<name>/SKILL.md`) replace them by providing **slash commands (`/music-sheet-enhancer`)**, **automatic intent discovery**, and **bundled verification scripts (`bin/verify.js`, `src/verifier.js`)** in one unit.
+In Google Antigravity, standalone `.agents/workflows/*.md` files are deprecated—modern **Agent Skills** (`skills/<name>/SKILL.md`) replace them by providing **slash commands (`/music-sheet-enhancer`)**, **automatic intent discovery**, and **bundled verification & linting scripts (`bin/verify.js`, `bin/lint.js`, `src/verifier.js`, `src/linter.js`)** in one unit.
 
 ### Installing as an AI Agent Plugin or Skill
 - **Google Antigravity (Plugin):** This repository ships a native root `plugin.json`. Link or copy the cloned folder into `~/.gemini/config/plugins/music-sheet-enhancer/` (or register it in `~/.gemini/config/plugins.json`), run `npm ci` once in the plugin folder, and toggle it on/off in Antigravity Customizations. Validate locally with `agy plugin validate . --strict`.
@@ -271,13 +337,16 @@ Strictly follow the Two-Stage & 5-Hop Verification Loop:
 Run automated linting, unit/integration tests, and security audits:
 
 ```bash
-# Run code & music-theory linters
+# Run code & music-theory linters across the repository
 npm run lint
 
-# Run headless DOM/SVG layout linter on generated HTML
+# Run targeted linters
+npm run lint:code
+npm run lint:music
 node bin/lint.js --layout dist/<slug>/
+npm run lint:ledger
 
-# Run test suite
+# Run full automated test suite (Node built-in test runner)
 npm test
 
 # Run dependency vulnerability audit
