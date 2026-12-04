@@ -12,7 +12,6 @@
   "suggestedPrompts": [
     "Enhance scan.pdf into a clean 1:1 vector music sheet using the full 5-Hop verification loop and layout lint",
     "Build the 14-page mixed-orientation music sheet tutorial booklet and run music + DOM/SVG layout lint",
-    "Generate a zh-HK kids music reading workbook and answer key from my verified dataset",
-    "Add aligned note letter names underneath each notehead as a clean-reference PDF"
+    "Generate a zh-HK kids music reading workbook and clean-reference PDF with aligned note letter names"
   ]
 }
